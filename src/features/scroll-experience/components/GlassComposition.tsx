@@ -637,11 +637,11 @@ function paintSite(ctx: CanvasRenderingContext2D, W: number, H: number, photo: H
     xr -= w + 0.14;
   });
   fillRR(-1.3, 0.66, 0.36, 0.1, 0.05, lg(-1.48, 0.66, -1.12, 0.66, [[0, "#c5e7ef"], [1, "#a8e4f4"]]));
-  text("شروع همکاری", -1.3, 0.66, 0.038, "#0b151b", { align: "center", weight: 700 });
+  text("تماس با من", -1.3, 0.66, 0.038, "#0b151b", { align: "center", weight: 700 });
 
   /* hero */
   const hx = 1.42;
-  const badgeText = "پذیرای پروژه جدید";
+  const badgeText = "آماده بررسی ایده و پروژه";
   const bw = measure(badgeText, 0.034, 600);
   fillRR(hx - (bw + 0.13) / 2, 0.47, bw + 0.13, 0.075, 0.0375, "rgba(52,219,230,0.10)");
   strokeRR(hx - (bw + 0.13) / 2, 0.47, bw + 0.13, 0.075, 0.0375, "rgba(52,219,230,0.35)", 0.003);
@@ -662,7 +662,7 @@ function paintSite(ctx: CanvasRenderingContext2D, W: number, H: number, photo: H
   text("مشاهده رزومه ↗", hx - 0.24, -0.115, 0.04, "#0b151b", { align: "center", weight: 700 });
   fillRR(hx - 0.53 - 0.2, -0.115, 0.4, 0.1, 0.05, "rgba(255,255,255,0.04)");
   strokeRR(hx - 0.53 - 0.2, -0.115, 0.4, 0.1, 0.05, "rgba(255,255,255,0.28)", 0.004);
-  text("شروع همکاری", hx - 0.53 - 0.2, -0.115, 0.038, "#eef8fb", { align: "center", weight: 600 });
+  text("ثبت درخواست", hx - 0.53 - 0.2, -0.115, 0.038, "#eef8fb", { align: "center", weight: 600 });
 
   let cxr = hx;
   ["React", "Next.js", "TypeScript", "Supabase"].forEach((chip) => {
@@ -1132,15 +1132,17 @@ export default function GlassComposition({
     const time = st.clock;
     const p = clamp01(animationRef.current.progress);
 
-    /* timeline */
-    const draw = smooth(0, 0.19, p);
-    const nodeAppear = smooth(0.12, 0.22, p);
-    const netIn = smooth(0.18, 0.46, p);
+    /* timeline: starts clean at scroll 0 so the PersonalIntroduction portrait shines, then ignites into 3D */
+    const ignite = smooth(0.03, 0.16, p);
+    const sketchFadeIn = smooth(0.05, 0.17, p);
+    const draw = smooth(0.07, 0.28, p);
+    const nodeAppear = smooth(0.18, 0.30, p);
+    const netIn = smooth(0.24, 0.50, p);
     const netOut = smooth(0.62, 0.84, p);
     const product = smooth(0.72, 0.92, p);
-    const reveal = smooth(0.8, 0.99, p);
+    const reveal = smooth(0.80, 0.99, p);
 
-    /* root placement: fit the scene to the viewport instead of using fixed numbers */
+    /* root placement: smoothly glides from the portrait focal area into the 3D showcase slot */
     const root = rootRef.current;
     if (root) {
       const visH = 2 * st.cd * halfTan;
@@ -1149,46 +1151,55 @@ export default function GlassComposition({
       let tx: number;
       let ty: number;
       if (mobile) {
-        // phone / narrow: scene in the upper half, text sits underneath
-        const fit = lerp((visW * 0.9) / 3.6, (visW * 0.93) / 3.3, product);
+        // phone / narrow: ignites near the portrait, then centers in the upper half above the copy
+        const fit = lerp((visW * 0.86) / 3.6, (visW * 0.93) / 3.3, product);
         s = Math.min(fit, (visH * 0.46) / 2.04, 1);
-        tx = 0;
-        ty = visH * 0.17; // centre of the free area between header/stage labels and the text block (~13%..53%)
+        tx = lerp(-visW * 0.08, 0, smooth(0.06, 0.32, p));
+        ty = lerp(visH * 0.08, visH * 0.17, smooth(0.05, 0.34, p));
       } else {
-        // desktop / tablet: scene on the left, clear of the text column
-        s = Math.min(lerp(0.92, 1, product), visW * 0.156);
-        tx = -visW * 0.23;
-        ty = 0.02;
+        // desktop / tablet: originates on the portrait (left side) and glides into the showcase column
+        s = Math.min(lerp(0.88, 1.02, product), visW * 0.158);
+        tx = lerp(-visW * 0.19, -visW * 0.23, smooth(0.08, 0.65, p));
+        ty = lerp(0.09, 0.02, smooth(0.06, 0.45, p));
       }
       root.scale.setScalar(Math.max(s, 0.35));
       root.position.x = damp(root.position.x, tx, 6, dt);
-      root.position.y = ty + Math.sin(time * 0.6) * 0.015 * product;
+      root.position.y = damp(root.position.y, ty, 6, dt) + Math.sin(time * 0.65) * 0.018 * product;
       const par = reduceMotion || mobile ? 0 : 1;
-      root.rotation.y = damp(root.rotation.y, pointer.x * 0.05 * (1 - product) * par, 3, dt);
-      root.rotation.x = damp(root.rotation.x, -pointer.y * 0.03 * (1 - product) * par, 3, dt);
+      const tiltWeight = lerp(1, 0.35, product);
+      root.rotation.y = damp(root.rotation.y, pointer.x * 0.065 * tiltWeight * par, 3, dt);
+      root.rotation.x = damp(root.rotation.x, -pointer.y * 0.038 * tiltWeight * par, 3, dt);
     }
 
-    /* hybrid camera: limited orbit in stages 1-2, settles on the product */
+    /* hybrid camera: cinematic orbital sweep during portrait→network morph, settles on the product */
     const cam = frame.camera;
-    const azT = lerp(-0.16, 0.18, smooth(0, 0.55, p));
-    const azFinal = lerp(azT, 0.03, smooth(0.7, 0.95, p));
-    const cyT = lerp(0.25, 0.05, smooth(0, 0.6, p)) + product * 0.1;
-    const cdT = lerp(lerp(CAMERA.z, 6.5, smooth(0.1, 0.45, p)), 7.7, smooth(0.7, 0.95, p));
-    st.az = damp(st.az, azFinal, 3.5, dt);
-    st.cy = damp(st.cy, cyT, 3.5, dt);
-    st.cd = damp(st.cd, cdT, 3.5, dt);
+    const azT = lerp(-0.22, 0.22, smooth(0.04, 0.58, p));
+    const azFinal = lerp(azT, 0.025, smooth(0.7, 0.96, p));
+    const cyT = lerp(0.28, 0.04, smooth(0.04, 0.62, p)) + product * 0.08;
+    const cdT = lerp(lerp(7.55, 6.35, smooth(0.12, 0.48, p)), 7.6, smooth(0.7, 0.96, p));
+    st.az = damp(st.az, azFinal, 3.6, dt);
+    st.cy = damp(st.cy, cyT, 3.6, dt);
+    st.cd = damp(st.cd, cdT, 3.6, dt);
     // Look at the world origin (not at the root) so the scene stays pushed to the side, clear of the text.
     cam.position.set(Math.sin(st.az) * st.cd, st.cy, Math.cos(st.az) * st.cd);
     cam.lookAt(0, 0, 0);
 
-    /* stage 1: the spark */
+    /* ambient dust & stage 1: the spark ignites as the portrait blends in */
     dustMat.uniforms.uTime.value = time;
-    dustMat.uniforms.uOpacity.value = lerp(0.55, 0.28, product);
+    dustMat.uniforms.uOpacity.value = lerp(
+      lerp(0.14, 0.62, ignite),
+      0.28,
+      product
+    );
 
     const spark = sparkRef.current;
     if (sparkGroup.current) {
-      const s = lerp(1, 0.5, smooth(0.2, 0.48, p)) * (1 + draw * 0.12) * (1 - smooth(0.66, 0.84, p));
-      const vis = s > 0.02;
+      const s =
+        lerp(0.25, 1.05, ignite) *
+        lerp(1, 0.5, smooth(0.24, 0.50, p)) *
+        (1 + draw * 0.14) *
+        (1 - smooth(0.66, 0.84, p));
+      const vis = ignite > 0.01 && s > 0.02;
       sparkGroup.current.visible = vis;
       if (vis) {
         sparkGroup.current.scale.setScalar(Math.max(0.001, s));
@@ -1197,35 +1208,37 @@ export default function GlassComposition({
           spark.quaternion.copy(tmp.q);
         }
         sparkMat.uniforms.uTime.value = time;
-        sparkMat.uniforms.uIntensity.value = (0.94 + 0.08 * Math.sin(time * 2.2)) * (1 + draw * 0.26);
+        sparkMat.uniforms.uOpacity.value = ignite;
+        sparkMat.uniforms.uIntensity.value =
+          (0.94 + 0.08 * Math.sin(time * 2.2)) * (0.9 + draw * 0.34);
       }
     }
 
     /* stage 1: the blueprint draws outward from the spark, then pulses run along it */
-    const sketchVis = p < 0.46;
+    const sketchVis = p > 0.04 && p < 0.48;
     if (sketchRef.current) sketchRef.current.visible = sketchVis;
     if (sketchVis) {
       const su = mats.sketchMat.uniforms;
       su.uTime.value = time;
       su.uDraw.value = draw;
-      su.uPulse.value = smooth(0.14, 0.3, p);
-      su.uOpacity.value = 1 - smooth(0.22, 0.44, p) * 0.97;
+      su.uPulse.value = smooth(0.18, 0.34, p);
+      su.uOpacity.value = sketchFadeIn * (1 - smooth(0.26, 0.46, p) * 0.97);
     }
 
     /* stage 1 -> 2: the sketch's corner points light up, then arc out into network nodes */
     const netVis = nodeAppear > 0.001 && netOut < 0.999;
     const net = netGroup.current;
     if (net && netVis) {
-      const ry = netIn * (time * 0.1 + p * 0.8);
+      const ry = netIn * (time * 0.12 + p * 0.95);
       net.rotation.y = ry;
-      net.rotation.x = Math.sin(time * 0.2) * 0.04 * netIn;
+      net.rotation.x = Math.sin(time * 0.22) * 0.05 * netIn;
     }
     const nodes = nodeMesh.current;
     if (nodes) {
       nodes.visible = netVis;
       if (netVis) {
         const fade = 1 - netOut;
-        const arc = Math.sin(netIn * Math.PI) * 0.22;
+        const arc = Math.sin(netIn * Math.PI) * 0.26;
         for (let i = 0; i < N; i++) {
           const a = startPoints[i];
           const b = endPoints[i];
@@ -1236,7 +1249,7 @@ export default function GlassComposition({
             lerp(a.z, b.z, netIn) * swell
           );
           const twinkle = 1 + 0.15 * Math.sin(time * 2 + i);
-          const s = Math.max(0.0001, 0.175 * nodeAppear * fade * twinkle);
+          const s = Math.max(0.0001, 0.18 * nodeAppear * fade * twinkle);
           tmp.m.makeScale(s, s, s);
           tmp.m.setPosition(tmp.v);
           nodes.setMatrixAt(i, tmp.m);
@@ -1254,8 +1267,8 @@ export default function GlassComposition({
       orbitRef.current.visible = linesVis;
       if (linesVis) {
         mats.orbit.uniforms.uTime.value = time;
-        mats.orbit.uniforms.uOpacity.value = netIn * (1 - netOut) * 0.85;
-        orbitRef.current.rotation.z = time * 0.08;
+        mats.orbit.uniforms.uOpacity.value = netIn * (1 - netOut) * 0.9;
+        orbitRef.current.rotation.z = time * 0.09;
       }
     }
 
@@ -1263,11 +1276,11 @@ export default function GlassComposition({
     LAYERS.forEach((l, i) => {
       const g = layerRefs.current[i];
       if (!g) return;
-      const appear = smooth(0.3 + i * 0.012, 0.5 + i * 0.012, p);
+      const appear = smooth(0.32 + i * 0.012, 0.52 + i * 0.012, p);
       const vis = appear > 0.002;
       g.visible = vis;
       if (!vis) return;
-      const asm = smooth(0.54 + i * 0.016, 0.74 + i * 0.016, p);
+      const asm = smooth(0.55 + i * 0.016, 0.75 + i * 0.016, p);
       const fx = lerp(lerp(0, l.ex, appear), l.x, asm);
       const fy = lerp(lerp(0, l.ey, appear), l.y, asm) + Math.sin(time * 0.7 + i) * 0.03 * (1 - asm);
       const fz = lerp(lerp(0, l.ez, appear), l.z, asm);
@@ -1289,7 +1302,7 @@ export default function GlassComposition({
     if (bg) {
       bg.visible = product > 0.001;
       if (bg.visible) {
-        mats.backGlow.uniforms.uOpacity.value = product;
+        mats.backGlow.uniforms.uOpacity.value = product * 1.1;
         mats.backGlow.uniforms.uTime.value = time;
       }
     }

@@ -34,10 +34,10 @@
     opacity: 0;
   }
   30% {
-    opacity: 1;
+    opacity: 0.9;
   }
   70% {
-    opacity: 1;
+    opacity: 0.9;
   }
   100% {
     transform: translateY(100%);
@@ -45,67 +45,215 @@
   }
 }
 
-.animate-scroll-cue {
-  animation: scroll-cue 2.1s cubic-bezier(0.45, 0, 0.25, 1) infinite;
-}
-
-@keyframes brand-in {
-  from {
-    opacity: 0;
-    transform: translateX(-10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes brand-shimmer {
+@keyframes idea-pulse {
   0%,
   100% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.85);
+    opacity: 0.08;
+  }
+}
+
+@keyframes assistant-gradient-shift {
+  0% {
     background-position: 0% 50%;
   }
   50% {
     background-position: 100% 50%;
   }
-}
-
-@keyframes logo-ring-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
+  100% {
+    background-position: 0% 50%;
   }
 }
 
-.animate-brand-in {
-  animation: brand-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+@keyframes tech-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
 }
 
-.animate-brand-shimmer {
-  background-size: 200% 100%;
-  animation: brand-shimmer 5.5s ease-in-out infinite;
+.animate-scroll-cue {
+  animation: scroll-cue 2.2s cubic-bezier(0.45, 0, 0.25, 1) infinite;
 }
 
-.animate-logo-ring {
-  animation: logo-ring-spin 9s linear infinite;
+.animate-tech-marquee {
+  display: flex;
+  width: max-content;
+  animation: tech-marquee 30s linear infinite;
+  will-change: transform;
+}
+
+.tech-marquee-container:hover .animate-tech-marquee {
+  animation-play-state: paused;
+}
+
+.animate-idea-pulse {
+  animation: idea-pulse 3.4s ease-in-out infinite;
+}
+
+.assistant-thinking-bg {
+  background: radial-gradient(
+      ellipse 72% 58% at 15% 20%,
+      rgba(52, 219, 230, 0.34),
+      transparent 62%
+    ),
+    radial-gradient(
+      ellipse 68% 55% at 86% 24%,
+      rgba(56, 189, 248, 0.3),
+      transparent 62%
+    ),
+    radial-gradient(
+      ellipse 78% 58% at 50% 88%,
+      rgba(13, 148, 136, 0.34),
+      transparent 65%
+    ),
+    radial-gradient(
+      ellipse 62% 50% at 72% 68%,
+      rgba(99, 102, 241, 0.24),
+      transparent 62%
+    );
+  background-size: 200% 200%;
+  animation: assistant-gradient-shift 6.5s ease-in-out infinite;
+}
+
+.assistant-thinking-composer {
+  background: linear-gradient(
+    110deg,
+    rgba(52, 219, 230, 0.32),
+    rgba(56, 152, 210, 0.22),
+    rgba(16, 130, 148, 0.3),
+    rgba(143, 202, 214, 0.28),
+    rgba(52, 219, 230, 0.32)
+  );
+  background-size: 260% 260%;
+  animation: assistant-gradient-shift 4.5s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .animate-scroll-cue,
-  .animate-brand-in,
-  .animate-brand-shimmer,
-  .animate-logo-ring {
+  .animate-idea-pulse,
+  .animate-tech-marquee,
+  .assistant-thinking-bg,
+  .assistant-thinking-composer {
     animation: none;
+  }
+
+  .projects-showcase-swiper .swiper-slide,
+  .projects-showcase-swiper .project-card-surface,
+  .projects-showcase-swiper .project-card-panel,
+  .projects-showcase-swiper .project-card-meta {
+    transition: none !important;
   }
 }
 
-body {
-  font-family: "Dana", sans-serif;
-  background: #020617;
-  color: #f8fafc;
-  overflow-x: hidden;
-  direction: rtl;
+/* Scoped Swiper Coverflow polish for ProjectsShowcase (editorial layered deck) */
+.projects-showcase-swiper {
+  overflow: visible;
+  padding-block: 1.75rem 2rem;
+}
+
+.projects-showcase-swiper .swiper-wrapper {
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.projects-showcase-swiper .swiper-slide {
+  width: min(76vw, 290px);
+  height: auto;
+  transition-property: transform, opacity, filter;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1) !important;
+  opacity: 0.56;
+  filter: saturate(0.72) brightness(0.66);
+  will-change: transform, opacity;
+}
+
+@media (min-width: 640px) {
+  .projects-showcase-swiper .swiper-slide {
+    width: 324px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .projects-showcase-swiper .swiper-slide {
+    width: 320px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .projects-showcase-swiper .swiper-slide {
+    width: 360px;
+  }
+}
+
+.projects-showcase-swiper .swiper-slide-prev,
+.projects-showcase-swiper .swiper-slide-next {
+  opacity: 0.68;
+  filter: saturate(0.8) brightness(0.74);
+  z-index: 2;
+}
+
+.projects-showcase-swiper .swiper-slide-active {
+  opacity: 1;
+  filter: saturate(1.04) brightness(1);
+  z-index: 10;
+}
+
+.projects-showcase-swiper .swiper-slide-active .project-card-surface {
+  border-color: rgba(52, 219, 230, 0.38);
+  box-shadow:
+    0 32px 72px -22px rgba(0, 0, 0, 0.94),
+    0 0 0 1px rgba(52, 219, 230, 0.14),
+    0 0 46px -16px rgba(52, 219, 230, 0.32);
+}
+
+.projects-showcase-swiper .swiper-slide-active .project-card-surface:hover {
+  border-color: rgba(52, 219, 230, 0.6);
+  box-shadow:
+    0 36px 78px -22px rgba(0, 0, 0, 0.96),
+    0 0 0 1px rgba(52, 219, 230, 0.24),
+    0 0 56px -14px rgba(52, 219, 230, 0.42);
+}
+
+.projects-showcase-swiper .swiper-slide-active .project-card-rim {
+  opacity: 1;
+}
+
+.projects-showcase-swiper .swiper-slide:not(.swiper-slide-active) .project-card-surface {
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.88);
+}
+
+.projects-showcase-swiper .swiper-slide:not(.swiper-slide-active) .project-card-meta {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.projects-showcase-swiper .swiper-slide:not(.swiper-slide-active) .project-card-cta {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.9);
+}
+
+@layer base {
+  html {
+    background-color: #0a1016;
+    color: #eef4f7;
+  }
+
+  body {
+    font-family: "Dana", system-ui, -apple-system, sans-serif;
+    background-color: #0a1016;
+    color: #eef4f7;
+    overflow-x: hidden;
+    direction: rtl;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
 }
 
