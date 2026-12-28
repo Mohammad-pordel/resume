@@ -162,8 +162,8 @@ export default function ProjectsCoverflowCarousel() {
                     />
 
                     {/* Minimal Top Chrome: consistent frosted pills across all cards */}
-                    <div className="pointer-events-none absolute inset-x-3.5 top-3.5 flex items-center justify-between gap-2 sm:inset-x-4 sm:top-4">
-                      <span className="inline-flex min-w-0 items-center gap-1.5 truncate rounded-full border border-white/[0.14] bg-[#070e15]/68 px-2.5 py-1 text-[10px] font-medium text-[#dce8ee] backdrop-blur-md sm:px-3 sm:py-1 sm:text-[10.5px]">
+                    <div className="pointer-events-none absolute inset-x-3 top-3 flex items-center justify-between gap-2 sm:inset-x-4 sm:top-4">
+                      <span className="inline-flex min-w-0 items-center gap-1.5 truncate rounded-full border border-white/[0.14] bg-[#070e15]/68 px-2.5 py-0.5 text-[9.5px] font-medium text-[#dce8ee] backdrop-blur-md sm:px-3 sm:py-1 sm:text-[10.5px]">
                         <span
                           className={`h-1.5 w-1.5 shrink-0 rounded-full ${
                             project.status === "در حال توسعه"
@@ -176,7 +176,7 @@ export default function ProjectsCoverflowCarousel() {
                       </span>
 
                       <span
-                        className={`inline-flex shrink-0 items-center rounded-full border px-2.5 py-0.5 text-[10.5px] font-semibold backdrop-blur-md transition-colors duration-300 sm:text-[11px] ${
+                        className={`inline-flex shrink-0 items-center rounded-full border px-2 py-0.5 text-[10px] font-semibold backdrop-blur-md transition-colors duration-300 sm:px-2.5 sm:text-[11px] ${
                           isActive
                             ? "border-[#34dbe6]/35 bg-[#070e15]/75 text-[#eef4f7]"
                             : "border-white/[0.12] bg-[#070e15]/62 text-white/65"
@@ -187,19 +187,19 @@ export default function ProjectsCoverflowCarousel() {
                     </div>
 
                     {/* Bottom Editorial Content — clean gradient on mobile, structured frosted glass on desktop */}
-                    <div className="project-card-panel absolute inset-x-0 bottom-0 p-4 sm:border-t sm:border-white/[0.12] sm:bg-[#071018]/72 sm:px-5 sm:py-4 sm:shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] sm:backdrop-blur-xl xl:px-6 xl:py-5">
+                    <div className="project-card-panel absolute inset-x-0 bottom-0 p-3.5 sm:border-t sm:border-white/[0.12] sm:bg-[#071018]/72 sm:px-5 sm:py-4 sm:shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] sm:backdrop-blur-xl xl:px-6 xl:py-5">
                       {/* Row 1: Title (+ status on in-dev) aligned cleanly with circular CTA */}
-                      <div className="flex items-center justify-between gap-3">
+                      <div className="flex items-center justify-between gap-2.5 sm:gap-3">
                         <div className="min-w-0 flex-1">
                           {project.status === "در حال توسعه" && (
-                            <span className="mb-1 inline-flex items-center gap-1 text-[10px] font-medium text-amber-200/90 sm:hidden">
+                            <span className="mb-1 inline-flex items-center gap-1 text-[9.5px] font-medium text-amber-200/90 sm:hidden">
                               <span className="h-1.5 w-1.5 rounded-full bg-amber-300" aria-hidden="true" />
                               {project.status}
                             </span>
                           )}
 
                           <div className="flex items-center gap-2">
-                            <h3 className="truncate text-[1.02rem] font-bold leading-snug tracking-[-0.015em] text-[#eef4f7] sm:text-[1.16rem] xl:text-[1.22rem]">
+                            <h3 className="truncate text-[0.95rem] font-bold leading-snug tracking-[-0.015em] text-[#eef4f7] sm:text-[1.16rem] xl:text-[1.22rem]">
                               {project.title}
                             </h3>
                             {project.status === "در حال توسعه" && (
@@ -320,16 +320,16 @@ export default function ProjectsCoverflowCarousel() {
       </div>
 
       {/* Editorial Footer Bar: Bold Counter + Active Title (Right) & Line Pagination (Left) */}
-      <div className="mt-3 flex items-center justify-between gap-4 px-1 sm:mt-4 sm:px-6 lg:px-4">
-        <div aria-live="polite" className="flex min-w-0 items-center gap-3 text-right">
-          <div className="flex shrink-0 items-baseline gap-1.5">
-            <span className="text-2xl font-bold leading-none tracking-tight text-[#eef4f7]">
+      <div className="mt-2 flex items-center justify-between gap-3 px-1 sm:mt-4 sm:gap-4 sm:px-6 lg:px-4">
+        <div aria-live="polite" className="flex min-w-0 items-center gap-2 text-right sm:gap-3">
+          <div className="flex shrink-0 items-baseline gap-1 sm:gap-1.5">
+            <span className="text-xl font-bold leading-none tracking-tight text-[#eef4f7] sm:text-2xl">
               {currentFormatted}
             </span>
-            <span className="text-xs font-medium text-white/35">/ {totalFormatted}</span>
+            <span className="text-[11px] font-medium text-white/35 sm:text-xs">/ {totalFormatted}</span>
           </div>
           <span className="h-3.5 w-px shrink-0 bg-white/15" aria-hidden="true" />
-          <span className="truncate text-xs font-medium text-[#9eb3be]">
+          <span className="truncate text-[11.5px] font-medium text-[#9eb3be] sm:text-xs">
             {activeProject.title}
           </span>
         </div>
@@ -345,13 +345,13 @@ export default function ProjectsCoverflowCarousel() {
                 aria-selected={isActive}
                 aria-label={`نمایش پروژه ${project.title}`}
                 onClick={() => handleGoTo(index)}
-                className="group flex h-11 min-w-[2.25rem] items-center justify-center px-1 focus-visible:rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34dbe6]/75"
+                className="group flex h-9 min-w-[1.6rem] items-center justify-center px-0.5 focus-visible:rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34dbe6]/75 sm:h-11 sm:min-w-[2.25rem] sm:px-1"
               >
                 <span
                   className={`block h-[2.5px] rounded-full transition-all duration-300 ${
                     isActive
-                      ? "w-9 bg-[#34dbe6] shadow-[0_0_12px_rgba(52,219,230,0.55)]"
-                      : "w-4 bg-white/22 group-hover:bg-white/45"
+                      ? "w-6 bg-[#34dbe6] shadow-[0_0_12px_rgba(52,219,230,0.55)] sm:w-9"
+                      : "w-2.5 bg-white/22 group-hover:bg-white/45 sm:w-4"
                   }`}
                 />
               </button>

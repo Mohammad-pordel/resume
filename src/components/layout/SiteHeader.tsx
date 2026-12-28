@@ -176,7 +176,7 @@ export default function SiteHeader() {
                     aria-current={isActive ? "page" : undefined}
                     tabIndex={open ? 0 : -1}
                     onClick={() => setOpen(false)}
-                    className={`flex min-h-[50px] items-center justify-between text-[15px] font-medium transition-colors ${
+                    className={`flex min-h-[46px] items-center justify-between text-[14px] font-medium transition-colors ${
                       isActive ? "text-[#eef4f7]" : "text-[#8ea3af] hover:text-[#eef4f7]"
                     }`}
                   >
@@ -193,7 +193,7 @@ export default function SiteHeader() {
             href="/assistant?intent=collaborate"
             tabIndex={open ? 0 : -1}
             onClick={() => setOpen(false)}
-            className="mt-5 inline-flex h-11 w-full items-center justify-center rounded-full bg-[#e6eff3] text-[14px] font-semibold text-[#0a1016] transition-colors active:bg-white"
+            className="mt-4 inline-flex h-10 w-full items-center justify-center rounded-full bg-[#e6eff3] text-[13px] font-semibold text-[#0a1016] transition-colors active:bg-white"
           >
             ایده یا نیازتان را مطرح کنید
           </Link>

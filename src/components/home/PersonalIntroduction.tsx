@@ -77,7 +77,7 @@ export default function PersonalIntroduction({
       {/* Mobile Layout (< md) */}
       <div
         className={`relative flex w-full flex-col justify-between overflow-hidden md:hidden ${
-          isHero ? "h-full" : "min-h-[max(680px,92svh)]"
+          isHero ? "h-full" : "min-h-[max(600px,90svh)]"
         }`}
       >
         {showPortrait && (
@@ -114,13 +114,13 @@ export default function PersonalIntroduction({
             <div
               data-hero-intro-top
               className={`pointer-events-auto relative z-10 px-5 will-change-transform ${
-                isHero ? "pt-[calc(6.9rem+env(safe-area-inset-top))]" : "pt-14"
+                isHero ? "pt-[calc(6.5rem+env(safe-area-inset-top))]" : "pt-12"
               }`}
             >
               <span
                 data-intro-reveal
                 data-hero-intro-item
-                className="inline-flex items-center gap-2 text-xs font-medium text-[#8fcad6] will-change-transform"
+                className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#8fcad6] will-change-transform"
               >
                 <span className="h-1 w-1 rounded-full bg-[#34dbe6]" aria-hidden="true" />
                 {isHero ? "۰۱ · معرفی" : "درباره من"}
@@ -130,14 +130,14 @@ export default function PersonalIntroduction({
                 <h1
                   data-intro-reveal
                   data-hero-intro-item
-                  className="mt-2.5 text-[clamp(1.7rem,7vw,2.2rem)] font-bold leading-[1.24] tracking-[-0.02em] text-[#eef4f7] will-change-transform"
+                  className="mt-2 text-[clamp(1.45rem,5.8vw,1.9rem)] font-bold leading-[1.28] tracking-[-0.02em] text-[#eef4f7] will-change-transform"
                 >
                   سلام، من <span className="text-[#8fcad6]">محمد</span> هستم.
                 </h1>
               ) : (
                 <h2
                   data-intro-reveal
-                  className="mt-3 text-[clamp(1.7rem,7vw,2.2rem)] font-bold leading-[1.26] tracking-[-0.02em] text-[#eef4f7]"
+                  className="mt-2 text-[clamp(1.45rem,5.8vw,1.9rem)] font-bold leading-[1.28] tracking-[-0.02em] text-[#eef4f7]"
                 >
                   سلام، من <span className="text-[#8fcad6]">محمد</span> هستم.
                 </h2>
@@ -146,24 +146,24 @@ export default function PersonalIntroduction({
               <p
                 data-intro-reveal
                 data-hero-intro-item
-                className="mt-2 text-[0.9375rem] font-medium leading-7 text-[#c5d7e0] will-change-transform"
+                className="mt-1.5 text-[0.8125rem] font-medium leading-6 text-[#c5d7e0] sm:text-[0.875rem] will-change-transform"
               >
                 مهندس نرم‌افزار و طراح محصولات دیجیتال
               </p>
             </div>
 
-            <div className={`relative z-10 flex-1 ${isHero ? "min-h-[120px]" : "min-h-[240px]"}`} aria-hidden="true" />
+            <div className={`relative z-10 flex-1 ${isHero ? "min-h-[100px]" : "min-h-[200px]"}`} aria-hidden="true" />
 
             <div
               data-hero-intro-bottom
               className={`pointer-events-auto relative z-10 px-5 will-change-transform ${
-                isHero ? "pb-[calc(4.15rem+env(safe-area-inset-bottom))]" : "pb-12"
+                isHero ? "pb-[calc(4rem+env(safe-area-inset-bottom))]" : "pb-10"
               }`}
             >
               <p
                 data-intro-reveal
                 data-hero-intro-item
-                className="max-w-[40ch] text-[0.9rem] leading-[1.82] text-[#a7bac5] will-change-transform"
+                className="max-w-[40ch] text-[0.8125rem] leading-[1.85] text-[#a7bac5] sm:text-[0.875rem] will-change-transform"
               >
                 برای ایده‌های محصولات دیجیتال و نیازهای نرم‌افزاری کسب‌وکارها، از بررسی راهکار فنی تا طراحی و توسعه وب‌سایت و وب‌اپلیکیشن همراهتان هستم.
               </p>
@@ -171,11 +171,11 @@ export default function PersonalIntroduction({
               <div
                 data-intro-reveal
                 data-hero-intro-item
-                className="mt-5 flex flex-col gap-2.5 min-[375px]:flex-row will-change-transform"
+                className="mt-4 flex flex-col gap-2 min-[360px]:flex-row min-[360px]:gap-2.5 will-change-transform"
               >
                 <a
                   href="/assistant?intent=collaborate"
-                  className="group inline-flex h-11 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[#e6eff3] px-4 text-[12.5px] font-semibold text-[#0a1016] transition-colors duration-200 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34dbe6]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a1016] min-[375px]:flex-[1.6] min-[400px]:gap-2 min-[400px]:text-[13px] sm:px-6 sm:text-[13.5px]"
+                  className="group inline-flex h-10 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[#e6eff3] px-4 text-[12px] font-semibold text-[#0a1016] transition-colors duration-200 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34dbe6]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a1016] min-[360px]:flex-[1.6] min-[400px]:gap-2 min-[400px]:text-[12.5px] sm:h-11 sm:px-6 sm:text-[13.5px]"
                 >
                   <span className="whitespace-nowrap">درخواست مشاوره</span>
                   <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 group-hover:-translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -185,8 +185,8 @@ export default function PersonalIntroduction({
                 </a>
 
                 <a
-                  href="/resume"
-                  className="inline-flex h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-full border border-white/15 bg-[#0a1016]/60 px-4 text-[12.5px] font-medium text-[#eef4f7] backdrop-blur-sm transition-colors duration-200 hover:border-white/35 hover:bg-white/[0.07] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34dbe6]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a1016] min-[375px]:flex-1 min-[400px]:text-[13px] sm:px-6 sm:text-[13.5px]"
+                  href="/about"
+                  className="inline-flex h-10 shrink-0 items-center justify-center whitespace-nowrap rounded-full border border-white/15 bg-[#0a1016]/60 px-4 text-[12px] font-medium text-[#eef4f7] backdrop-blur-sm transition-colors duration-200 hover:border-white/35 hover:bg-white/[0.07] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34dbe6]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a1016] min-[360px]:flex-1 min-[400px]:text-[12.5px] sm:h-11 sm:px-6 sm:text-[13.5px]"
                 >
                   درباره من
                 </a>
@@ -295,7 +295,7 @@ export default function PersonalIntroduction({
                   </a>
 
                   <a
-                    href="/resume"
+                    href="/about"
                     className="inline-flex h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-full border border-white/15 bg-[#0a1016]/50 px-6 text-[13.5px] font-medium text-[#eef4f7] backdrop-blur-sm transition-colors duration-200 hover:border-white/35 hover:bg-white/[0.07] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34dbe6]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a1016]"
                   >
                     درباره من

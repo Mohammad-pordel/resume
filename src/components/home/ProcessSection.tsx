@@ -143,7 +143,7 @@ export default function ProcessSection() {
       id="process"
       dir="rtl"
       aria-labelledby="process-heading"
-      className="relative scroll-mt-16 overflow-x-clip border-t border-white/[0.06] bg-[#0a1016] px-5 py-20 text-[#eef4f7] md:px-10 md:py-28"
+      className="relative scroll-mt-16 overflow-x-clip border-t border-white/[0.06] bg-[#0a1016] px-5 py-14 text-[#eef4f7] sm:py-16 md:px-10 md:py-28"
     >
       {/* Subtle ambient background glow & architectural grid */}
       <div
@@ -159,7 +159,7 @@ export default function ProcessSection() {
         {/* Section Header */}
         <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div data-process-reveal>
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#34dbe6]/20 bg-[#34dbe6]/[0.06] px-3 py-1 text-xs font-medium text-[#8fcad6]">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#34dbe6]/20 bg-[#34dbe6]/[0.06] px-2.5 py-0.5 text-[11px] font-medium text-[#8fcad6] md:gap-2 md:px-3 md:py-1 md:text-xs">
               <span className="relative flex h-1.5 w-1.5 items-center justify-center" aria-hidden="true">
                 <span className="animate-idea-pulse absolute h-full w-full rounded-full bg-[#34dbe6]/70" />
                 <span className="relative h-1.5 w-1.5 rounded-full bg-[#34dbe6]" />
@@ -169,7 +169,7 @@ export default function ProcessSection() {
 
             <h2
               id="process-heading"
-              className="mt-4 text-[clamp(1.65rem,4.2vw,2.6rem)] font-bold leading-[1.2] tracking-[-0.02em] text-[#eef4f7]"
+              className="mt-3 text-[clamp(1.32rem,4.8vw,1.75rem)] font-bold leading-[1.32] tracking-[-0.02em] text-[#eef4f7] md:mt-4 md:text-[clamp(1.65rem,4.2vw,2.6rem)] md:leading-[1.2]"
             >
               از ایده تا محصول، در سه مرحله
             </h2>
@@ -341,11 +341,11 @@ export default function ProcessSection() {
         </div>
 
         {/* Mobile Layout (< md): Precision Vertical Connected Timeline */}
-        <ol className="relative mt-10 space-y-4 md:hidden">
+        <ol className="relative mt-7 space-y-3 md:hidden">
           {/* Continuous vertical timeline rail */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute bottom-6 right-[1.18rem] top-6 w-px bg-gradient-to-b from-[#34dbe6]/65 via-[#34dbe6]/25 to-white/[0.08]"
+            className="pointer-events-none absolute bottom-5 right-[1.1rem] top-5 w-px bg-gradient-to-b from-[#34dbe6]/65 via-[#34dbe6]/25 to-white/[0.08]"
           />
 
           {steps.map((step, index) => {
@@ -354,12 +354,12 @@ export default function ProcessSection() {
               <li
                 key={step.id}
                 data-process-reveal
-                className="relative flex items-start gap-4"
+                className="relative flex items-start gap-3"
               >
                 {/* Timeline node on the rail */}
                 <div className="relative z-10 mt-1 flex shrink-0 flex-col items-center">
                   <span
-                    className={`grid h-10 w-10 place-items-center rounded-full border text-xs font-bold ${
+                    className={`grid h-9 w-9 place-items-center rounded-full border text-[11px] font-bold ${
                       isFirst
                         ? "border-[#34dbe6]/55 bg-[#0e202a] text-[#8cecf3] shadow-[0_0_20px_-4px_rgba(52,219,230,0.55)]"
                         : "border-white/[0.14] bg-[#0d161f] text-[#8fcad6]"
@@ -370,11 +370,11 @@ export default function ProcessSection() {
                 </div>
 
                 {/* Step Card */}
-                <div className="relative min-w-0 flex-1 overflow-hidden rounded-2xl border border-white/[0.08] bg-gradient-to-b from-[#101a24]/95 to-[#0b131b]/95 p-5 shadow-[0_14px_32px_-20px_rgba(0,0,0,0.85)]">
+                <div className="relative min-w-0 flex-1 overflow-hidden rounded-2xl border border-white/[0.08] bg-gradient-to-b from-[#101a24]/95 to-[#0b131b]/95 p-4 shadow-[0_14px_32px_-20px_rgba(0,0,0,0.85)] sm:p-5">
                   {/* Top hairline accent on first card */}
                   <div
                     aria-hidden="true"
-                    className={`pointer-events-none absolute inset-x-5 top-0 h-px bg-gradient-to-r from-transparent via-[#34dbe6]/55 to-transparent ${
+                    className={`pointer-events-none absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-[#34dbe6]/55 to-transparent ${
                       isFirst ? "opacity-100" : "opacity-35"
                     }`}
                   />
@@ -382,29 +382,29 @@ export default function ProcessSection() {
                   {/* Subtle watermark number */}
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute left-4 top-2 select-none text-[3.25rem] font-bold leading-none text-white/[0.035]"
+                    className="pointer-events-none absolute left-3.5 top-2 select-none text-[2.6rem] font-bold leading-none text-white/[0.035]"
                   >
                     {step.id}
                   </span>
 
-                  <div className="relative flex items-center gap-2.5">
-                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl border border-[#34dbe6]/25 bg-[#34dbe6]/[0.08] text-[#7beaf2]">
+                  <div className="relative flex items-center gap-2">
+                    <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-[#34dbe6]/25 bg-[#34dbe6]/[0.08] text-[#7beaf2] [&>svg]:h-4 [&>svg]:w-4">
                       {step.icon}
                     </span>
-                    <h3 className="text-[1.05rem] font-bold text-[#eef4f7]">
+                    <h3 className="text-[0.95rem] font-bold text-[#eef4f7]">
                       {step.title}
                     </h3>
                   </div>
 
-                  <p className="relative mt-3 text-[0.9rem] leading-[1.8] text-[#9bb0bc]">
+                  <p className="relative mt-2 text-[0.8125rem] leading-[1.8] text-[#9bb0bc]">
                     {step.text}
                   </p>
 
-                  <div className="relative mt-4 flex flex-wrap gap-1.5 border-t border-white/[0.06] pt-3.5">
+                  <div className="relative mt-3 flex flex-wrap gap-1.5 border-t border-white/[0.06] pt-2.5">
                     {step.highlights.map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-full border border-white/[0.08] bg-white/[0.03] px-2.5 py-0.5 text-[11px] font-medium text-[#8ca2ae]"
+                        className="rounded-full border border-white/[0.08] bg-white/[0.03] px-2 py-0.5 text-[10px] font-medium text-[#8ca2ae]"
                       >
                         {tag}
                       </span>
@@ -419,19 +419,19 @@ export default function ProcessSection() {
         {/* Tech Stack Strip */}
         <div
           data-process-reveal
-          className="mt-12 border-t border-white/[0.06] pt-8 md:mt-16 md:pt-10"
+          className="mt-9 border-t border-white/[0.06] pt-6 md:mt-16 md:pt-10"
         >
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2 md:mb-5">
             <div className="inline-flex items-center gap-2">
               <span
                 className="h-1.5 w-1.5 rounded-full bg-[#34dbe6]/80"
                 aria-hidden="true"
               />
-              <span className="text-xs font-semibold text-[#c5d7e0] md:text-[13px]">
+              <span className="text-[11.5px] font-semibold text-[#c5d7e0] md:text-[13px]">
                 ابزارها و تکنولوژی‌های اصلی
               </span>
             </div>
-            <span className="text-[11px] text-[#7e95a2]">
+            <span className="text-[10.5px] text-[#7e95a2] md:text-[11px]">
               ۱۲ فناوری و ابزار کلیدی
             </span>
           </div>
@@ -440,22 +440,22 @@ export default function ProcessSection() {
             dir="ltr"
             className="tech-marquee-container relative overflow-hidden py-1 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
           >
-            <div className="animate-tech-marquee flex gap-3 pr-3 md:gap-3.5 md:pr-3.5">
+            <div className="animate-tech-marquee flex gap-2.5 pr-2.5 md:gap-3.5 md:pr-3.5">
               {[...stack, ...stack].map((tech, index) => (
                 <div
                   key={`${tech.name}-${index}`}
                   aria-hidden={index >= stack.length}
-                  className="group relative flex shrink-0 items-center gap-2.5 overflow-hidden rounded-full border border-white/[0.08] bg-white/[0.03] px-4 py-2.5 backdrop-blur-sm transition-all duration-200 hover:border-[#34dbe6]/40 hover:bg-[#34dbe6]/[0.07] hover:shadow-[0_0_24px_-8px_rgba(52,219,230,0.4)] md:px-5"
+                  className="group relative flex shrink-0 items-center gap-2 overflow-hidden rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1.5 backdrop-blur-sm transition-all duration-200 hover:border-[#34dbe6]/40 hover:bg-[#34dbe6]/[0.07] hover:shadow-[0_0_24px_-8px_rgba(52,219,230,0.4)] md:gap-2.5 md:px-5 md:py-2.5"
                 >
                   <span
                     aria-hidden="true"
-                    className="h-2 w-2 shrink-0 rounded-full opacity-85 transition-transform duration-200 group-hover:scale-125 group-hover:opacity-100"
+                    className="h-1.5 w-1.5 shrink-0 rounded-full opacity-85 transition-transform duration-200 group-hover:scale-125 group-hover:opacity-100 md:h-2 md:w-2"
                     style={{
                       backgroundColor: tech.color,
                       boxShadow: `0 0 10px ${tech.color}99`,
                     }}
                   />
-                  <span className="whitespace-nowrap font-mono text-xs font-medium text-[#c5d7e0] transition-colors duration-200 group-hover:text-[#eef4f7] md:text-[13px]">
+                  <span className="whitespace-nowrap font-mono text-[11px] font-medium text-[#c5d7e0] transition-colors duration-200 group-hover:text-[#eef4f7] md:text-[13px]">
                     {tech.name}
                   </span>
                 </div>

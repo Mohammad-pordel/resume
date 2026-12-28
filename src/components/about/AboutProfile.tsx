@@ -117,7 +117,7 @@ export default function AboutProfile() {
   return (
     <section
       aria-labelledby="about-page-heading"
-      className="relative overflow-x-clip pt-20 pb-16 md:pt-28 md:pb-24"
+      className="relative overflow-x-clip pt-[4.75rem] pb-12 sm:pt-20 sm:pb-16 md:pt-28 md:pb-24"
     >
       {/* Architectural grid background */}
       <div
@@ -128,35 +128,28 @@ export default function AboutProfile() {
       {/* Restrained top ambient glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-8 h-[22rem] w-[36rem] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse,rgba(52,219,230,0.12)_0%,transparent_70%)] blur-2xl"
+        className="pointer-events-none absolute left-1/2 top-8 h-[16rem] w-[22rem] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse,rgba(52,219,230,0.12)_0%,transparent_70%)] blur-2xl sm:h-[22rem] sm:w-[36rem]"
       />
 
-      <div className="relative mx-auto max-w-6xl px-5 md:px-10">
+      <div className="relative mx-auto max-w-6xl px-4 sm:px-5 md:px-10">
         {/* 1. Main Page Title & Identity Masthead */}
         <RevealGroup immediate>
-          <header className="max-w-3xl pb-5 md:pb-10">
-
-
-
-     
-
+          <header className="max-w-3xl pb-4 sm:pb-6 md:pb-10">
             <p
               data-about-reveal
-              className="mt-3 text-[clamp(1.1rem,2.2vw,1.42rem)] font-medium leading-[1.5] text-[#8fcad6]"
+              className="mt-2 text-[0.98rem] font-medium leading-[1.55] text-[#8fcad6] sm:mt-3 sm:text-[clamp(1.1rem,2.2vw,1.42rem)] sm:leading-[1.5]"
             >
               {PAGE_HEADER_DATA.subtitle}
             </p>
-
-  
           </header>
 
           {/* 2. Prominent Two-Column Profile Composition */}
-          <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,370px)_minmax(0,1fr)] lg:gap-12 xl:grid-cols-[minmax(0,390px)_minmax(0,1fr)] xl:gap-14">
+          <div className="grid grid-cols-1 items-start gap-8 sm:gap-10 lg:grid-cols-[minmax(0,370px)_minmax(0,1fr)] lg:gap-12 xl:grid-cols-[minmax(0,390px)_minmax(0,1fr)] xl:gap-14">
             {/* RIGHT COLUMN (RTL): Personal Identity Dossier */}
             <aside
               data-about-reveal
               aria-label="اطلاعات شخصی"
-              className="relative overflow-hidden rounded-3xl border border-white/[0.1] bg-[linear-gradient(165deg,rgba(255,255,255,0.035)_0%,rgba(14,22,31,0.55)_45%,rgba(10,16,22,0.85)_100%)] p-6 shadow-[0_28px_70px_-34px_rgba(0,0,0,0.9)] backdrop-blur-md sm:p-7 lg:sticky lg:top-24"
+              className="relative overflow-hidden rounded-2xl border border-white/[0.1] bg-[linear-gradient(165deg,rgba(255,255,255,0.035)_0%,rgba(14,22,31,0.55)_45%,rgba(10,16,22,0.85)_100%)] p-5 shadow-[0_28px_70px_-34px_rgba(0,0,0,0.9)] backdrop-blur-md sm:rounded-3xl sm:p-7 lg:sticky lg:top-24"
             >
               {/* Subtle top cyan rim */}
               <div
@@ -166,49 +159,49 @@ export default function AboutProfile() {
 
               {/* Portrait + Full Name */}
               <div className="flex flex-col items-center text-center">
-                <div className="relative p-2">
+                <div className="relative p-1.5 sm:p-2">
                   <div
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(52,219,230,0.2)_0%,transparent_72%)] blur-lg"
                   />
-                  <div className="relative h-32 w-32 overflow-hidden rounded-full border border-[#34dbe6]/35 bg-[#0e161f] p-1 sm:h-36 sm:w-36">
+                  <div className="relative h-24 w-24 overflow-hidden rounded-full border border-[#34dbe6]/35 bg-[#0e161f] p-1 sm:h-32 sm:w-32 md:h-36 md:w-36">
                     <div className="relative h-full w-full overflow-hidden rounded-full">
                       <Image
                         src={PROFILE_DATA.avatarSrc}
                         alt={PROFILE_DATA.avatarAlt}
                         fill
                         priority
-                        sizes="(max-width: 640px) 128px, 144px"
+                        sizes="(max-width: 640px) 96px, (max-width: 768px) 128px, 144px"
                         className="object-cover object-top"
                       />
                     </div>
                   </div>
                 </div>
 
-                <h2 className="mt-4 text-[1.4rem] font-bold tracking-[-0.02em] text-[#eef4f7]">
+                <h2 className="mt-3 text-[1.18rem] font-bold tracking-[-0.02em] text-[#eef4f7] sm:mt-4 sm:text-[1.4rem]">
                   {PROFILE_DATA.fullName}
                 </h2>
                 <p
                   dir="ltr"
-                  className="mt-0.5 font-mono text-xs tracking-wide text-[#8ea3af]"
+                  className="mt-0.5 font-mono text-[11px] tracking-wide text-[#8ea3af] sm:text-xs"
                 >
                   {PROFILE_DATA.englishName}
                 </p>
 
-                <div className="mt-3.5 inline-flex items-center gap-2 rounded-full border border-[#34dbe6]/25 bg-[#34dbe6]/[0.07] px-3.5 py-1 text-xs font-medium text-[#8fcad6]">
+                <div className="mt-2.5 inline-flex items-center gap-1.5 rounded-full border border-[#34dbe6]/25 bg-[#34dbe6]/[0.07] px-3 py-0.5 text-[11px] font-medium text-[#8fcad6] sm:mt-3.5 sm:gap-2 sm:px-3.5 sm:py-1 sm:text-xs">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#34dbe6]" aria-hidden="true" />
                   <span dir="ltr">{PROFILE_DATA.roleEnglish}</span>
                 </div>
               </div>
 
               {/* Primary Personal Details — Prominent 2×2 Hairline Grid */}
-              <dl className="mt-7 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.07]">
+              <dl className="mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-white/[0.08] bg-white/[0.07] sm:mt-7 sm:rounded-2xl">
                 {PROFILE_DATA.primaryDetails.map((item) => (
                   <div
                     key={item.id}
-                    className="flex flex-col gap-1.5 bg-[#0c141d] px-3.5 py-3.5"
+                    className="flex flex-col gap-1 bg-[#0c141d] px-3 py-2.5 sm:gap-1.5 sm:px-3.5 sm:py-3.5"
                   >
-                    <dt className="flex items-center gap-1.5 text-[11px] font-medium text-[#8ea3af]">
+                    <dt className="flex items-center gap-1.5 text-[10.5px] font-medium text-[#8ea3af] sm:text-[11px]">
                       <span className="text-[#8fcad6]/80">
                         <DetailIcon name={item.icon} />
                       </span>
@@ -216,7 +209,7 @@ export default function AboutProfile() {
                     </dt>
                     <dd
                       dir={item.dir}
-                      className="text-[0.9rem] font-semibold text-[#eef4f7] tabular-nums"
+                      className="text-[0.82rem] font-semibold text-[#eef4f7] tabular-nums sm:text-[0.9rem]"
                     >
                       {item.value}
                     </dd>
@@ -225,7 +218,7 @@ export default function AboutProfile() {
               </dl>
 
               {/* Secondary Personal Details — Discreet Metadata Footer */}
-              <dl className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-white/[0.07] px-1 pt-4 text-[11.5px]">
+              <dl className="mt-3.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 border-t border-white/[0.07] px-1 pt-3.5 text-[11px] sm:mt-4 sm:gap-x-4 sm:gap-y-2 sm:pt-4 sm:text-[11.5px]">
                 {PROFILE_DATA.secondaryDetails.map((item) => (
                   <div key={item.id} className="inline-flex items-center gap-1.5">
                     <span className="text-white/35">
@@ -239,25 +232,25 @@ export default function AboutProfile() {
             </aside>
 
             {/* LEFT COLUMN (RTL): Editorial Introduction + Quick Professional Overview */}
-            <div className="min-w-0 space-y-12">
+            <div className="min-w-0 space-y-8 sm:space-y-10 md:space-y-12">
               {/* 3. Professional Introduction */}
               <div data-about-reveal>
-                <h2 className="flex items-center gap-2.5 text-[clamp(1.4rem,2.4vw,1.75rem)] font-bold tracking-[-0.02em] text-[#eef4f7]">
+                <h2 className="flex items-center gap-2 text-[1.2rem] font-bold tracking-[-0.02em] text-[#eef4f7] sm:gap-2.5 sm:text-[clamp(1.4rem,2.4vw,1.75rem)]">
                   <span
                     aria-hidden="true"
-                    className="h-5 w-1 rounded-full bg-[#34dbe6]"
+                    className="h-4 w-1 rounded-full bg-[#34dbe6] sm:h-5"
                   />
                   <span>{INTRO_DATA.title}</span>
                 </h2>
 
-                <div className="mt-6 space-y-4">
+                <div className="mt-4 space-y-3 sm:mt-6 sm:space-y-4">
                   {INTRO_DATA.paragraphs.map((paragraph, index) => (
                     <p
                       key={index}
-                      className={`max-w-[64ch] leading-[1.98] ${
+                      className={`max-w-[64ch] leading-[1.85] sm:leading-[1.98] ${
                         index === 0
-                          ? "text-[1.06rem] font-medium text-[#e2ecf1]"
-                          : "text-[0.96rem] text-[#9eb3be]"
+                          ? "text-[0.92rem] font-medium text-[#e2ecf1] sm:text-[1.06rem]"
+                          : "text-[0.84rem] text-[#9eb3be] sm:text-[0.96rem]"
                       }`}
                     >
                       {paragraph}
@@ -269,16 +262,16 @@ export default function AboutProfile() {
               {/* 4. Quick Professional Overview — Visually distinct hairline grid */}
               <div
                 data-about-reveal
-                className="border-t border-white/[0.08] pt-10"
+                className="border-t border-white/[0.08] pt-7 sm:pt-10"
               >
                 <div className="flex items-center justify-between gap-4">
-                  <h2 className="text-[1.15rem] font-bold tracking-[-0.015em] text-[#eef4f7]">
+                  <h2 className="text-[1.02rem] font-bold tracking-[-0.015em] text-[#eef4f7] sm:text-[1.15rem]">
                     {OVERVIEW_DATA.title}
                   </h2>
-                  <span className="text-xs text-white/40">خلاصه مسیر فعلی</span>
+                  <span className="text-[11px] text-white/40 sm:text-xs">خلاصه مسیر فعلی</span>
                 </div>
 
-                <dl className="mt-6 grid grid-cols-1 gap-x-8 gap-y-1 sm:grid-cols-2">
+                <dl className="mt-4 grid grid-cols-1 gap-x-8 gap-y-0.5 sm:mt-6 sm:grid-cols-2 sm:gap-y-1">
                   {OVERVIEW_DATA.items.map((item) => {
                     const isLastFull = item.id === "learning-path";
                     const iconColor =
@@ -291,23 +284,25 @@ export default function AboutProfile() {
                     return (
                       <div
                         key={item.id}
-                        className={`flex items-center gap-3.5 border-b border-white/[0.06] py-3.5 ${
+                        className={`flex items-center gap-3 border-b border-white/[0.06] py-2.5 sm:gap-3.5 sm:py-3.5 ${
                           isLastFull ? "sm:col-span-2" : ""
                         }`}
                       >
                         <span
-                          className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl border ${iconColor}`}
+                          className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg border sm:h-9 sm:w-9 sm:rounded-xl ${iconColor}`}
                         >
                           <OverviewIcon name={item.icon} />
                         </span>
                         <div className="min-w-0 flex-1">
-                          <dt className="text-[11.5px] font-medium text-[#8ea3af]">
+                          <dt className="text-[10.5px] font-medium text-[#8ea3af] sm:text-[11.5px]">
                             {item.label}
                           </dt>
                           <dd
                             dir={item.dir}
-                            className={`mt-0.5 text-[0.92rem] font-semibold text-[#eef4f7] ${
-                              item.dir === "ltr" ? "text-right font-mono text-[0.86rem]" : ""
+                            className={`mt-0.5 text-[0.84rem] font-semibold text-[#eef4f7] sm:text-[0.92rem] ${
+                              item.dir === "ltr"
+                                ? "text-right font-mono text-[0.78rem] sm:text-[0.86rem]"
+                                : ""
                             }`}
                           >
                             {item.value}

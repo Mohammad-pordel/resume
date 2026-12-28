@@ -640,6 +640,7 @@ export const PROJECTS: readonly ProjectItem[] = [
     role: "طراحی محصول و توسعه فول‌استک",
     duration: "۸ هفته",
     featured: true,
+    isPortraitCover: true,
     devStatusNote:
       "پروژه نوبت‌یار در حال توسعه است و در حال حاضر هیچ لینکی برای مشاهده آن وجود ندارد.",
     description:

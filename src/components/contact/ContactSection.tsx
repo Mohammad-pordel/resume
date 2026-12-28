@@ -6,7 +6,7 @@ import {
 import { RevealGroup } from "@/components/about/AboutMotion";
 
 function ContactIcon({ id }: { id: ContactMethodId }) {
-  const cls = "h-5 w-5 shrink-0";
+  const cls = "h-4 w-4 shrink-0 sm:h-5 sm:w-5";
 
   switch (id) {
     case "phone":
@@ -68,7 +68,7 @@ function ActionArrow({ isExternal }: { isExternal: boolean }) {
   return (
     <svg
       viewBox="0 0 24 24"
-      className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5"
+      className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5 sm:h-4 sm:w-4"
       fill="none"
       stroke="currentColor"
       strokeWidth="1.75"
@@ -95,30 +95,30 @@ export default function ContactSection() {
   return (
     <section
       aria-labelledby="contact-page-heading"
-      className="relative flex flex-1 items-center overflow-x-clip pt-28 pb-20 md:pt-36 md:pb-28"
+      className="relative flex flex-1 items-center overflow-x-clip pt-24 pb-14 sm:pt-28 sm:pb-20 md:pt-36 md:pb-28"
     >
       {/* Architectural grid background */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(143,202,214,0.036)_1px,transparent_1px),linear-gradient(to_bottom,rgba(143,202,214,0.036)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_78%_65%_at_50%_20%,#000_20%,transparent_82%)]"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(143,202,214,0.036)_1px,transparent_1px),linear-gradient(to_bottom,rgba(143,202,214,0.036)_1px,transparent_1px)] bg-[size:44px_44px] sm:bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_78%_65%_at_50%_20%,#000_20%,transparent_82%)]"
       />
 
       {/* Restrained top ambient glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-10 h-[22rem] w-[38rem] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse,rgba(52,219,230,0.12)_0%,transparent_70%)] blur-2xl"
+        className="pointer-events-none absolute left-1/2 top-8 h-[14rem] w-[22rem] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse,rgba(52,219,230,0.12)_0%,transparent_70%)] blur-2xl sm:top-10 sm:h-[18rem] sm:w-[30rem] md:h-[22rem] md:w-[38rem]"
       />
 
-      <div className="relative mx-auto w-full max-w-4xl px-5 md:px-10">
+      <div className="relative mx-auto w-full max-w-4xl px-4 sm:px-6 md:px-10">
         <RevealGroup immediate stagger={0.07}>
           {/* Page Header */}
           <header className="mx-auto max-w-2xl text-center">
             <span
               data-about-reveal
-              className="inline-flex items-center gap-2 rounded-full border border-[#34dbe6]/25 bg-[#34dbe6]/[0.07] px-3.5 py-1 text-xs font-medium text-[#8fcad6]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#34dbe6]/25 bg-[#34dbe6]/[0.07] px-3 py-0.5 text-[11px] font-medium text-[#8fcad6] sm:gap-2 sm:px-3.5 sm:py-1 sm:text-xs"
             >
               <span
-                className="h-1.5 w-1.5 rounded-full bg-[#34dbe6]"
+                className="h-1 w-1 rounded-full bg-[#34dbe6] sm:h-1.5 sm:w-1.5"
                 aria-hidden="true"
               />
               {CONTACT_PAGE_HEADER.eyebrow}
@@ -127,14 +127,14 @@ export default function ContactSection() {
             <h1
               id="contact-page-heading"
               data-about-reveal
-              className="mt-5 text-[clamp(1.85rem,4vw,2.65rem)] font-bold leading-[1.25] tracking-[-0.02em] text-[#eef4f7]"
+              className="mt-3.5 text-[1.45rem] font-bold leading-[1.3] tracking-[-0.02em] text-[#eef4f7] sm:mt-5 sm:text-[clamp(1.85rem,4vw,2.65rem)] sm:leading-[1.25]"
             >
               {CONTACT_PAGE_HEADER.title}
             </h1>
 
             <p
               data-about-reveal
-              className="mx-auto mt-4 max-w-[54ch] text-[0.95rem] leading-[1.9] text-[#9eb3be] md:text-[1rem]"
+              className="mx-auto mt-2.5 max-w-[44ch] text-[0.8125rem] leading-[1.85] text-[#9eb3be] sm:mt-4 sm:max-w-[54ch] sm:text-[0.95rem] sm:leading-[1.9] md:text-[1rem]"
             >
               {CONTACT_PAGE_HEADER.subtitle}
             </p>
@@ -143,7 +143,7 @@ export default function ContactSection() {
           {/* Four Contact Method Cards */}
           <ul
             aria-label="راه‌های ارتباطی"
-            className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 md:mt-14"
+            className="mt-8 grid grid-cols-1 gap-3 sm:mt-12 sm:grid-cols-2 sm:gap-5 md:mt-14"
           >
             {CONTACT_METHODS.map((method) => (
               <li key={method.id} data-about-reveal className="flex">
@@ -152,39 +152,39 @@ export default function ContactSection() {
                   aria-label={method.ariaLabel}
                   target={method.isExternal ? "_blank" : undefined}
                   rel={method.isExternal ? "noopener noreferrer" : undefined}
-                  className="group relative flex w-full flex-col justify-between overflow-hidden rounded-2xl border border-white/[0.09] bg-[linear-gradient(165deg,rgba(255,255,255,0.035)_0%,rgba(14,22,31,0.55)_48%,rgba(10,16,22,0.86)_100%)] p-6 shadow-[0_24px_60px_-34px_rgba(0,0,0,0.9)] backdrop-blur-md transition-[border-color,transform,background-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-[#34dbe6]/35 hover:shadow-[0_26px_64px_-30px_rgba(0,0,0,0.95),0_0_0_1px_rgba(52,219,230,0.12)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34dbe6]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a1016]"
+                  className="group relative flex w-full flex-col justify-between overflow-hidden rounded-xl border border-white/[0.09] bg-[linear-gradient(165deg,rgba(255,255,255,0.035)_0%,rgba(14,22,31,0.55)_48%,rgba(10,16,22,0.86)_100%)] p-4 shadow-[0_24px_60px_-34px_rgba(0,0,0,0.9)] backdrop-blur-md transition-[border-color,transform,background-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-[#34dbe6]/35 hover:shadow-[0_26px_64px_-30px_rgba(0,0,0,0.95),0_0_0_1px_rgba(52,219,230,0.12)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34dbe6]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a1016] sm:rounded-2xl sm:p-6"
                 >
                   {/* Subtle top cyan rim on hover */}
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-l from-transparent via-[#34dbe6]/60 to-transparent opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+                    className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-l from-transparent via-[#34dbe6]/60 to-transparent opacity-0 transition-opacity duration-200 group-hover:opacity-100 sm:inset-x-8"
                   />
 
                   {/* Top Row: Icon & Platform Title */}
-                  <div className="flex items-center gap-3.5">
-                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-white/[0.1] bg-white/[0.03] text-[#8fcad6] transition-colors duration-200 group-hover:border-[#34dbe6]/35 group-hover:bg-[#34dbe6]/[0.09] group-hover:text-[#34dbe6]">
+                  <div className="flex items-center gap-3 sm:gap-3.5">
+                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-white/[0.1] bg-white/[0.03] text-[#8fcad6] transition-colors duration-200 group-hover:border-[#34dbe6]/35 group-hover:bg-[#34dbe6]/[0.09] group-hover:text-[#34dbe6] sm:h-11 sm:w-11 sm:rounded-xl">
                       <ContactIcon id={method.id} />
                     </span>
                     <div className="min-w-0">
-                      <h2 className="text-[1.05rem] font-semibold tracking-[-0.01em] text-[#eef4f7] transition-colors duration-200 group-hover:text-white">
+                      <h2 className="text-[0.9rem] font-semibold tracking-[-0.01em] text-[#eef4f7] transition-colors duration-200 group-hover:text-white sm:text-[1.05rem]">
                         {method.label}
                       </h2>
-                      <p className="mt-0.5 text-xs leading-5 text-[#8ea3af]">
+                      <p className="mt-0.5 text-[11px] leading-[1.6] text-[#8ea3af] sm:text-xs sm:leading-5">
                         {method.description}
                       </p>
                     </div>
                   </div>
 
                   {/* Bottom Row: Contact Value & Action Cue */}
-                  <div className="mt-6 flex flex-col gap-2.5 border-t border-white/[0.07] pt-4">
+                  <div className="mt-4 flex flex-col gap-2 border-t border-white/[0.07] pt-3 sm:mt-6 sm:gap-2.5 sm:pt-4">
                     <span
                       dir="ltr"
-                      className="block truncate text-right font-mono text-[0.84rem] font-medium tracking-[0.01em] text-[#dce7ed] tabular-nums transition-colors duration-200 group-hover:text-white sm:text-[0.875rem]"
+                      className="block truncate text-right font-mono text-[0.75rem] font-medium tracking-[0.01em] text-[#dce7ed] tabular-nums transition-colors duration-200 group-hover:text-white sm:text-[0.84rem] md:text-[0.875rem]"
                       title={method.value}
                     >
                       {method.value}
                     </span>
-                    <span className="inline-flex items-center gap-1.5 text-[11.5px] font-medium text-[#8fcad6]/85 transition-colors duration-200 group-hover:text-[#34dbe6]">
+                    <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#8fcad6]/85 transition-colors duration-200 group-hover:text-[#34dbe6] sm:text-[11.5px]">
                       <span>{method.actionLabel}</span>
                       <ActionArrow isExternal={method.isExternal} />
                     </span>

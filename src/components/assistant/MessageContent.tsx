@@ -52,7 +52,7 @@ function renderInline(text: string, keyPrefix: string): ReactNode[] {
         <code
           key={key}
           dir="ltr"
-          className="mx-0.5 inline-block rounded-md border border-white/[0.08] bg-white/[0.06] px-1.5 py-px font-mono text-[0.82em] text-[#cde3ea]"
+          className="mx-0.5 inline-block break-all rounded-md border border-white/[0.08] bg-white/[0.06] px-1 py-px font-mono text-[0.78em] text-[#cde3ea] sm:break-normal sm:px-1.5 sm:text-[0.82em]"
         >
           {code}
         </code>
@@ -98,22 +98,22 @@ function CodeBlock({ language, code }: { language: string; code: string }) {
   return (
     <div
       dir="ltr"
-      className="my-3 overflow-hidden rounded-xl border border-white/[0.08] bg-[#0e161f]"
+      className="my-2.5 overflow-hidden rounded-xl border border-white/[0.08] bg-[#0e161f] md:my-3"
     >
-      <div className="flex items-center justify-between border-b border-white/[0.06] bg-white/[0.02] px-3.5 py-2">
-        <span className="font-mono text-[11px] uppercase tracking-wider text-[#8ea3af]">
+      <div className="flex items-center justify-between border-b border-white/[0.06] bg-white/[0.02] px-3 py-1.5 md:px-3.5 md:py-2">
+        <span className="font-mono text-[10.5px] uppercase tracking-wider text-[#8ea3af] md:text-[11px]">
           {language || "code"}
         </span>
         <button
           type="button"
           onClick={() => void handleCopy()}
           dir="rtl"
-          className="inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[11px] text-[#8ea3af] transition-colors hover:bg-white/[0.06] hover:text-[#eef4f7]"
+          className="inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[10.5px] text-[#8ea3af] transition-colors hover:bg-white/[0.06] hover:text-[#eef4f7] md:text-[11px]"
         >
           {copied ? "کپی شد" : "کپی کد"}
         </button>
       </div>
-      <pre className="overflow-x-auto p-3.5 text-[0.8125rem] leading-6 text-[#d6e4eb]">
+      <pre className="overflow-x-auto p-3 text-[0.75rem] leading-[1.6] text-[#d6e4eb] md:p-3.5 md:text-[0.8125rem] md:leading-6">
         <code className="font-mono">{code}</code>
       </pre>
     </div>
@@ -181,10 +181,10 @@ function TextBlocks({ content, keyPrefix }: { content: string; keyPrefix: string
             const headingText = headingMatch[2];
             const className =
               level === 1
-                ? "pt-2 text-[1.0625rem] font-bold leading-7 text-[#f1f6f9]"
+                ? "pt-1.5 text-[0.975rem] font-bold leading-6 text-[#f1f6f9] sm:pt-2 sm:text-[1.02rem] md:text-[1.0625rem] md:leading-7"
                 : level === 2
-                  ? "pt-1.5 text-[1rem] font-semibold leading-7 text-[#eef4f7]"
-                  : "pt-1 text-[0.95rem] font-semibold leading-7 text-[#e4eef3]";
+                  ? "pt-1 text-[0.925rem] font-semibold leading-6 text-[#eef4f7] sm:pt-1.5 sm:text-[0.96rem] md:text-[1rem] md:leading-7"
+                  : "pt-0.5 text-[0.885rem] font-semibold leading-6 text-[#e4eef3] sm:pt-1 sm:text-[0.92rem] md:text-[0.95rem] md:leading-7";
 
             return (
               <h3 key={`${keyPrefix}-h-${blockIndex}`} className={className}>
@@ -200,7 +200,7 @@ function TextBlocks({ content, keyPrefix }: { content: string; keyPrefix: string
           return (
             <blockquote
               key={`${keyPrefix}-q-${blockIndex}`}
-              className="border-r-2 border-[#34dbe6]/45 pr-3.5 text-[0.92rem] leading-[1.85] text-[#c0d1da]"
+              className="border-r-2 border-[#34dbe6]/45 pr-3 text-[0.84rem] leading-[1.75] text-[#c0d1da] sm:pr-3.5 sm:text-[0.89rem] md:text-[0.92rem] md:leading-[1.85]"
             >
               {lines.map((line, lineIndex) => (
                 <p key={`${keyPrefix}-ql-${blockIndex}-${lineIndex}`}>
@@ -218,17 +218,17 @@ function TextBlocks({ content, keyPrefix }: { content: string; keyPrefix: string
         const isBulletList = lines.every((line) => /^[-*•]\s+/.test(line));
         if (isBulletList) {
           return (
-            <ul key={`${keyPrefix}-ul-${blockIndex}`} className="space-y-2 pr-0.5">
+            <ul key={`${keyPrefix}-ul-${blockIndex}`} className="space-y-1.5 pr-0.5 md:space-y-2">
               {lines.map((line, lineIndex) => {
                 const text = line.replace(/^[-*•]\s+/, "");
                 return (
                   <li
                     key={`${keyPrefix}-li-${blockIndex}-${lineIndex}`}
-                    className="flex items-start gap-2.5"
+                    className="flex items-start gap-2 md:gap-2.5"
                   >
                     <span
                       aria-hidden="true"
-                      className="mt-[0.76rem] h-[5px] w-[5px] shrink-0 rounded-full bg-[#34dbe6]/75"
+                      className="mt-[0.68rem] h-[4.5px] w-[4.5px] shrink-0 rounded-full bg-[#34dbe6]/75 md:mt-[0.76rem] md:h-[5px] md:w-[5px]"
                     />
                     <span className="min-w-0 flex-1">
                       {renderInline(text, `${keyPrefix}-li-${blockIndex}-${lineIndex}`)}
@@ -244,7 +244,7 @@ function TextBlocks({ content, keyPrefix }: { content: string; keyPrefix: string
         const isOrderedList = lines.every((line) => /^\d+[.)]\s+/.test(line));
         if (isOrderedList) {
           return (
-            <ol key={`${keyPrefix}-ol-${blockIndex}`} className="space-y-2 pr-0.5">
+            <ol key={`${keyPrefix}-ol-${blockIndex}`} className="space-y-1.5 pr-0.5 md:space-y-2">
               {lines.map((line, lineIndex) => {
                 const match = line.match(/^(\d+[.)])\s+(.*)$/);
                 const marker = match?.[1] ?? `${lineIndex + 1}.`;
@@ -252,9 +252,9 @@ function TextBlocks({ content, keyPrefix }: { content: string; keyPrefix: string
                 return (
                   <li
                     key={`${keyPrefix}-oli-${blockIndex}-${lineIndex}`}
-                    className="flex items-start gap-2.5"
+                    className="flex items-start gap-2 md:gap-2.5"
                   >
-                    <span className="mt-px shrink-0 text-[0.875rem] font-semibold tabular-nums text-[#8fcad6]">
+                    <span className="mt-px shrink-0 text-[0.8125rem] font-semibold tabular-nums text-[#8fcad6] md:text-[0.875rem]">
                       {marker}
                     </span>
                     <span className="min-w-0 flex-1">
@@ -273,14 +273,14 @@ function TextBlocks({ content, keyPrefix }: { content: string; keyPrefix: string
         );
         if (hasHeadingOrList) {
           return (
-            <div key={`${keyPrefix}-mx-${blockIndex}`} className="space-y-2">
+            <div key={`${keyPrefix}-mx-${blockIndex}`} className="space-y-1.5 md:space-y-2">
               {lines.map((line, lineIndex) => {
                 const headingMatch = line.match(/^(#{1,3})\s+(.*)$/);
                 if (headingMatch) {
                   return (
                     <h3
                       key={`${keyPrefix}-mh-${blockIndex}-${lineIndex}`}
-                      className="pt-1 text-[0.975rem] font-semibold leading-7 text-[#eef4f7]"
+                      className="pt-0.5 text-[0.9rem] font-semibold leading-6 text-[#eef4f7] sm:pt-1 sm:text-[0.94rem] md:text-[0.975rem] md:leading-7"
                     >
                       {renderInline(
                         headingMatch[2],
@@ -294,11 +294,11 @@ function TextBlocks({ content, keyPrefix }: { content: string; keyPrefix: string
                   return (
                     <div
                       key={`${keyPrefix}-ml-${blockIndex}-${lineIndex}`}
-                      className="flex items-start gap-2.5 pr-0.5"
+                      className="flex items-start gap-2 pr-0.5 md:gap-2.5"
                     >
                       <span
                         aria-hidden="true"
-                        className="mt-[0.76rem] h-[5px] w-[5px] shrink-0 rounded-full bg-[#34dbe6]/75"
+                        className="mt-[0.68rem] h-[4.5px] w-[4.5px] shrink-0 rounded-full bg-[#34dbe6]/75 md:mt-[0.76rem] md:h-[5px] md:w-[5px]"
                       />
                       <span className="min-w-0 flex-1">
                         {renderInline(
@@ -346,7 +346,7 @@ export default function MessageContent({ content }: MessageContentProps) {
   const segments = splitCodeFences(content);
 
   return (
-    <div className="space-y-3.5 text-[0.95rem] leading-[1.92] text-[#dce6ec]">
+    <div className="space-y-2.5 text-[0.875rem] leading-[1.78] text-[#dce6ec] sm:space-y-3 sm:text-[0.91rem] sm:leading-[1.85] md:space-y-3.5 md:text-[0.95rem] md:leading-[1.92]">
       {segments.map((segment, index) =>
         segment.type === "code" ? (
           <CodeBlock

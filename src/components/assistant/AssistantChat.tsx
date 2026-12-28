@@ -383,21 +383,21 @@ export default function AssistantChat({
       />
 
       {/* Conversation Stream: unified vertical RTL column */}
-      <div className="mx-auto flex w-full max-w-[780px] flex-1 flex-col px-4 pt-24 pb-44 md:px-8 md:pt-28 md:pb-48">
+      <div className="mx-auto flex w-full max-w-[780px] flex-1 flex-col px-3.5 pt-[calc(4.75rem+env(safe-area-inset-top))] pb-36 sm:px-5 sm:pt-24 sm:pb-40 md:px-8 md:pt-28 md:pb-48">
         {/* Subtle top bar when conversation is active */}
         {hasStarted && (
-          <div className="mb-8 flex items-center justify-between border-b border-white/[0.06] pb-3.5">
-            <div className="flex items-center gap-2.5">
-              <div className="relative h-6 w-6 shrink-0 overflow-hidden rounded-full border border-white/[0.12] bg-[#0e161f]">
+          <div className="mb-5 flex items-center justify-between gap-2 border-b border-white/[0.06] pb-2.5 sm:mb-7 sm:pb-3.5 md:mb-8">
+            <div className="flex min-w-0 items-center gap-2 sm:gap-2.5">
+              <div className="relative h-5 w-5 shrink-0 overflow-hidden rounded-full border border-white/[0.12] bg-[#0e161f] sm:h-6 sm:w-6">
                 <Image
                   src="/images/Gemini_Generated_Image_d1947ebb3cd5810c.webp"
                   alt=""
                   fill
-                  sizes="24px"
+                  sizes="(max-width: 639px) 20px, 24px"
                   className="object-cover object-[50%_26%]"
                 />
               </div>
-              <span className="text-[13px] font-medium text-[#a7bac5]">
+              <span className="truncate text-[12px] font-medium text-[#a7bac5] sm:text-[13px]">
                 دستیار هوشمند محمد پردل
               </span>
             </div>
@@ -406,11 +406,11 @@ export default function AssistantChat({
               type="button"
               onClick={handleReset}
               disabled={isLoading}
-              className="inline-flex h-8 items-center gap-1.5 rounded-full border border-white/[0.08] bg-white/[0.025] px-3 text-[12px] font-medium text-[#b3c5cf] transition-colors hover:border-white/[0.18] hover:bg-white/[0.06] hover:text-[#eef4f7] disabled:cursor-not-allowed disabled:opacity-45"
+              className="inline-flex h-7 shrink-0 items-center gap-1 rounded-full border border-white/[0.08] bg-white/[0.025] px-2.5 text-[11px] font-medium text-[#b3c5cf] transition-colors hover:border-white/[0.18] hover:bg-white/[0.06] hover:text-[#eef4f7] disabled:cursor-not-allowed disabled:opacity-45 sm:h-8 sm:gap-1.5 sm:px-3 sm:text-[12px]"
             >
               <svg
                 viewBox="0 0 24 24"
-                className="h-3.5 w-3.5"
+                className="h-3 w-3 sm:h-3.5 sm:w-3.5"
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="1.75"
@@ -431,19 +431,19 @@ export default function AssistantChat({
           role="log"
           aria-live="polite"
           aria-relevant="additions"
-          className="flex flex-col gap-6 md:gap-7"
+          className="flex flex-col gap-4.5 sm:gap-5.5 md:gap-7"
         >
           {/* Initial AI Welcome Message */}
-          <div className="flex w-full items-start gap-0 md:gap-3.5">
+          <div className="flex w-full items-start gap-2.5 sm:gap-3 md:gap-3.5">
             <div
               aria-hidden="true"
-              className="relative mt-1 hidden h-7 w-7 shrink-0 overflow-hidden rounded-full border border-white/[0.12] bg-[#0e161f] md:block"
+              className="relative mt-0.5 h-6 w-6 shrink-0 overflow-hidden rounded-full border border-white/[0.12] bg-[#0e161f] md:mt-1 md:h-7 md:w-7"
             >
               <Image
                 src="/images/Gemini_Generated_Image_d1947ebb3cd5810c.webp"
                 alt=""
                 fill
-                sizes="28px"
+                sizes="(max-width: 767px) 24px, 28px"
                 priority
                 className="object-cover object-[50%_26%]"
               />
@@ -454,7 +454,7 @@ export default function AssistantChat({
 
               {/* Two compact suggested questions right under the initial AI message */}
               {!hasStarted && (
-                <div className="mt-4 flex flex-wrap items-center gap-2">
+                <div className="mt-3.5 flex flex-wrap items-center gap-1.5 sm:mt-4 sm:gap-2">
                   {QUICK_SUGGESTIONS.map((item) => (
                     <button
                       key={item.id}
@@ -467,7 +467,7 @@ export default function AssistantChat({
                           void sendMessage(item.prompt);
                         }
                       }}
-                      className="rounded-full border border-white/[0.1] bg-[#0f1720] px-4 py-2 text-[13px] font-medium text-[#d3e1e8] transition-all duration-200 hover:border-[#34dbe6]/40 hover:bg-[#14202b] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34dbe6]/60 disabled:cursor-not-allowed disabled:opacity-45"
+                      className="rounded-full border border-white/[0.1] bg-[#0f1720] px-3 py-1.5 text-[11.5px] font-medium leading-5 text-[#d3e1e8] transition-all duration-200 hover:border-[#34dbe6]/40 hover:bg-[#14202b] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34dbe6]/60 disabled:cursor-not-allowed disabled:opacity-45 sm:px-4 sm:py-2 sm:text-[13px]"
                     >
                       {item.label}
                     </button>
@@ -485,15 +485,15 @@ export default function AssistantChat({
               return (
                 <div
                   key={message.id}
-                  className="flex w-full items-start gap-0 md:gap-3.5"
+                  className="flex w-full items-start gap-2.5 sm:gap-3 md:gap-3.5"
                 >
                   <div
                     aria-hidden="true"
-                    className="mt-1 hidden h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/[0.1] bg-[#162330] text-[#b9dce4] md:flex"
+                    className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-white/[0.1] bg-[#162330] text-[#b9dce4] md:mt-1 md:h-7 md:w-7"
                   >
                     <svg
                       viewBox="0 0 24 24"
-                      className="h-3.5 w-3.5"
+                      className="h-3 w-3 md:h-3.5 md:w-3.5"
                       fill="none"
                       stroke="currentColor"
                       strokeWidth="1.8"
@@ -505,7 +505,7 @@ export default function AssistantChat({
                     </svg>
                   </div>
 
-                  <div className="w-fit max-w-[92%] rounded-2xl border border-[#34dbe6]/30 bg-gradient-to-br from-[#123340]/95 via-[#0f2833]/95 to-[#0d2029]/95 px-4 py-2.5 text-right text-[0.95rem] leading-[1.82] text-[#f1f9fb] shadow-[0_10px_28px_-18px_rgba(52,219,230,0.45)] md:max-w-[82%] md:px-4.5 md:py-3">
+                  <div className="w-fit max-w-[88%] rounded-[18px] border border-[#34dbe6]/30 bg-gradient-to-br from-[#123340]/95 via-[#0f2833]/95 to-[#0d2029]/95 px-3.5 py-2 text-right text-[0.875rem] leading-[1.72] text-[#f1f9fb] shadow-[0_10px_28px_-18px_rgba(52,219,230,0.45)] sm:rounded-2xl sm:px-4 sm:py-2.5 sm:text-[0.91rem] sm:leading-[1.78] md:max-w-[82%] md:px-4.5 md:py-3 md:text-[0.95rem] md:leading-[1.82]">
                     <p className="whitespace-pre-wrap break-words">
                       {message.content}
                     </p>
@@ -518,17 +518,17 @@ export default function AssistantChat({
             return (
               <div
                 key={message.id}
-                className="group flex w-full items-start gap-0 md:gap-3.5"
+                className="group flex w-full items-start gap-2.5 sm:gap-3 md:gap-3.5"
               >
                 <div
                   aria-hidden="true"
-                  className="relative mt-1 hidden h-7 w-7 shrink-0 overflow-hidden rounded-full border border-white/[0.12] bg-[#0e161f] md:block"
+                  className="relative mt-0.5 h-6 w-6 shrink-0 overflow-hidden rounded-full border border-white/[0.12] bg-[#0e161f] md:mt-1 md:h-7 md:w-7"
                 >
                   <Image
                     src="/images/Gemini_Generated_Image_d1947ebb3cd5810c.webp"
                     alt=""
                     fill
-                    sizes="28px"
+                    sizes="(max-width: 767px) 24px, 28px"
                     className="object-cover object-[50%_26%]"
                   />
                 </div>
@@ -537,15 +537,15 @@ export default function AssistantChat({
                   <MessageContent content={message.content} />
 
                   {message.kind === "collaboration-contact" && (
-                    <div className="mt-4 flex flex-wrap items-center gap-2">
+                    <div className="mt-3.5 flex flex-wrap items-center gap-1.5 sm:mt-4 sm:gap-2">
                       <Link
                         href="/contact"
-                        className="inline-flex items-center gap-2 rounded-full border border-[#34dbe6]/35 bg-[#34dbe6]/[0.08] px-4 py-2 text-[13px] font-medium text-[#d8f3f7] transition-all duration-200 hover:border-[#34dbe6]/60 hover:bg-[#34dbe6]/[0.16] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34dbe6]/60"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-[#34dbe6]/35 bg-[#34dbe6]/[0.08] px-3 py-1.5 text-[11.5px] font-medium leading-5 text-[#d8f3f7] transition-all duration-200 hover:border-[#34dbe6]/60 hover:bg-[#34dbe6]/[0.16] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34dbe6]/60 sm:gap-2 sm:px-4 sm:py-2 sm:text-[13px]"
                       >
                         <span>رفتن به بخش تماس</span>
                         <svg
                           viewBox="0 0 24 24"
-                          className="h-3.5 w-3.5"
+                          className="h-3 w-3 sm:h-3.5 sm:w-3.5"
                           fill="none"
                           stroke="currentColor"
                           strokeWidth="2"
@@ -565,7 +565,7 @@ export default function AssistantChat({
                             "محمد پردل کیست و روی چه حوزه‌هایی تمرکز دارد؟"
                           )
                         }
-                        className="rounded-full border border-white/[0.1] bg-[#0f1720] px-4 py-2 text-[13px] font-medium text-[#d3e1e8] transition-all duration-200 hover:border-[#34dbe6]/40 hover:bg-[#14202b] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34dbe6]/60 disabled:cursor-not-allowed disabled:opacity-50"
+                        className="rounded-full border border-white/[0.1] bg-[#0f1720] px-3 py-1.5 text-[11.5px] font-medium leading-5 text-[#d3e1e8] transition-all duration-200 hover:border-[#34dbe6]/40 hover:bg-[#14202b] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34dbe6]/60 disabled:cursor-not-allowed disabled:opacity-50 sm:px-4 sm:py-2 sm:text-[13px]"
                       >
                         آشنایی بیشتر با محمد پردل
                       </button>
@@ -605,12 +605,12 @@ export default function AssistantChat({
                       "محمد پردل کیست، مهارت‌ها و تجربه‌های کلیدی‌اش چیست و معمولاً چه روندی برای اجرای پروژه‌ها و همکاری با کارفرماها دارد؟";
 
                     return (
-                      <div className="mt-4 flex flex-wrap items-center gap-2">
+                      <div className="mt-3.5 flex flex-wrap items-center gap-1.5 sm:mt-4 sm:gap-2">
                         <button
                           type="button"
                           disabled={isLoading || isQuotaReached}
                           onClick={() => void sendMessage(ideaReviewPrompt)}
-                          className="rounded-full border border-[#34dbe6]/35 bg-[#34dbe6]/[0.08] px-4 py-2 text-[13px] font-medium text-[#d8f3f7] transition-all duration-200 hover:border-[#34dbe6]/60 hover:bg-[#34dbe6]/[0.16] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34dbe6]/60 disabled:cursor-not-allowed disabled:opacity-50"
+                          className="rounded-full border border-[#34dbe6]/35 bg-[#34dbe6]/[0.08] px-3 py-1.5 text-[11.5px] font-medium leading-5 text-[#d8f3f7] transition-all duration-200 hover:border-[#34dbe6]/60 hover:bg-[#34dbe6]/[0.16] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34dbe6]/60 disabled:cursor-not-allowed disabled:opacity-50 sm:px-4 sm:py-2 sm:text-[13px]"
                         >
                           بررسی اجمالی ایده شما
                         </button>
@@ -618,7 +618,7 @@ export default function AssistantChat({
                           type="button"
                           disabled={isLoading || isQuotaReached}
                           onClick={() => void sendMessage(aboutMohammadPrompt)}
-                          className="rounded-full border border-white/[0.1] bg-[#0f1720] px-4 py-2 text-[13px] font-medium text-[#d3e1e8] transition-all duration-200 hover:border-[#34dbe6]/40 hover:bg-[#14202b] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34dbe6]/60 disabled:cursor-not-allowed disabled:opacity-50"
+                          className="rounded-full border border-white/[0.1] bg-[#0f1720] px-3 py-1.5 text-[11.5px] font-medium leading-5 text-[#d3e1e8] transition-all duration-200 hover:border-[#34dbe6]/40 hover:bg-[#14202b] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34dbe6]/60 disabled:cursor-not-allowed disabled:opacity-50 sm:px-4 sm:py-2 sm:text-[13px]"
                         >
                           محمد پردل کیست و چه مهارت‌هایی دارد؟
                         </button>
@@ -627,11 +627,11 @@ export default function AssistantChat({
                   })()}
 
                   {message.kind !== "collaboration-form" && (
-                    <div className="mt-2.5 flex items-center justify-start">
+                    <div className="mt-1.5 flex items-center justify-start sm:mt-2.5">
                       <button
                         type="button"
                         onClick={() => void handleCopy(message.id, message.content)}
-                        className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-[11.5px] text-[#7f95a2] transition-all duration-150 hover:bg-white/[0.05] hover:text-[#dce7ec] md:opacity-0 md:focus-visible:opacity-100 md:group-hover:opacity-100"
+                        className="inline-flex items-center gap-1 rounded-md px-1.5 py-1 text-[11px] text-[#7f95a2] transition-all duration-150 hover:bg-white/[0.05] hover:text-[#dce7ec] sm:gap-1.5 sm:px-2 sm:text-[11.5px] md:opacity-0 md:focus-visible:opacity-100 md:group-hover:opacity-100"
                       >
                         {copiedId === message.id ? (
                           <>
@@ -677,21 +677,21 @@ export default function AssistantChat({
 
           {/* Loading Indicator — stacked beneath the user's question */}
           {isLoading && (
-            <div className="flex w-full items-start gap-0 md:gap-3.5">
+            <div className="flex w-full items-start gap-2.5 sm:gap-3 md:gap-3.5">
               <div
                 aria-hidden="true"
-                className="relative mt-0.5 hidden h-7 w-7 shrink-0 overflow-hidden rounded-full border border-[#34dbe6]/45 bg-[#0e161f] shadow-[0_0_16px_rgba(52,219,230,0.25)] md:block"
+                className="relative mt-0.5 h-6 w-6 shrink-0 overflow-hidden rounded-full border border-[#34dbe6]/45 bg-[#0e161f] shadow-[0_0_16px_rgba(52,219,230,0.25)] md:h-7 md:w-7"
               >
                 <Image
                   src="/images/Gemini_Generated_Image_d1947ebb3cd5810c.webp"
                   alt=""
                   fill
-                  sizes="28px"
+                  sizes="(max-width: 767px) 24px, 28px"
                   className="object-cover object-[50%_26%]"
                 />
               </div>
               <div
-                className="flex items-center gap-2 pt-1.5 text-[0.9rem] text-[#9ec6d3]"
+                className="flex items-center gap-2 pt-0.5 text-[0.84rem] text-[#9ec6d3] md:pt-1.5 md:text-[0.9rem]"
                 aria-label="در حال آماده‌سازی پاسخ"
               >
                 <span className="flex items-center gap-1" aria-hidden="true">
@@ -709,7 +709,7 @@ export default function AssistantChat({
             <div className="flex w-full items-start gap-0 md:gap-3.5">
               <div
                 role="alert"
-                className="flex-1 rounded-xl border border-amber-400/20 bg-amber-500/[0.08] px-4 py-3 text-right text-[13px] leading-6 text-amber-100 md:mr-[42px]"
+                className="flex-1 rounded-xl border border-amber-400/20 bg-amber-500/[0.08] px-3.5 py-2.5 text-right text-[12px] leading-5.5 text-amber-100 sm:px-4 sm:py-3 sm:text-[13px] sm:leading-6 md:mr-[42px]"
               >
                 <p>{error.message}</p>
                 {error.code === "MISSING_API_KEY" && (
@@ -738,25 +738,25 @@ export default function AssistantChat({
       </div>
 
       {/* Fixed Bottom Composer with subtle Gemini-style animated gradient border when thinking */}
-      <div className="pointer-events-none fixed inset-x-0 bottom-0 z-30 bg-gradient-to-t from-[#0a1016] via-[#0a1016]/92 via-68% to-transparent pt-8 pb-[max(1rem,env(safe-area-inset-bottom))]">
-        <div className="pointer-events-auto mx-auto w-full max-w-[780px] px-4 md:px-8">
+      <div className="pointer-events-none fixed inset-x-0 bottom-0 z-30 bg-gradient-to-t from-[#0a1016] via-[#0a1016]/94 via-70% to-transparent pt-6 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:pt-8 sm:pb-[max(1rem,env(safe-area-inset-bottom))]">
+        <div className="pointer-events-auto mx-auto w-full max-w-[780px] px-3.5 sm:px-5 md:px-8">
           {isQuotaReached && (
             <div
               role="status"
-              className="mb-2.5 rounded-xl border border-amber-400/25 bg-amber-500/[0.08] px-3.5 py-2.5 text-center text-[12.5px] leading-5 text-amber-100"
+              className="mb-2 rounded-xl border border-amber-400/25 bg-amber-500/[0.08] px-3 py-2 text-center text-[11.5px] leading-5 text-amber-100 sm:mb-2.5 sm:px-3.5 sm:py-2.5 sm:text-[12.5px]"
             >
               {DAILY_LIMIT_REACHED_MESSAGE}
             </div>
           )}
           <form onSubmit={handleSubmit}>
             <div
-              className={`rounded-[23px] p-px transition-all duration-500 ${
+              className={`rounded-[21px] p-px transition-all duration-500 sm:rounded-[23px] ${
                 isLoading
                   ? "assistant-thinking-composer"
                   : "bg-white/[0.11] focus-within:bg-[#34dbe6]/40"
               }`}
             >
-              <div className="flex items-end gap-2.5 rounded-[22px] bg-[#101822] px-3 py-2.5 shadow-[0_12px_32px_-18px_rgba(0,0,0,0.75)] md:px-4 md:py-3">
+              <div className="flex items-end gap-2 rounded-[20px] bg-[#101822] px-2.5 py-2 shadow-[0_12px_32px_-18px_rgba(0,0,0,0.75)] sm:gap-2.5 sm:rounded-[22px] sm:px-3 sm:py-2.5 md:px-4 md:py-3">
                 <textarea
                   ref={textareaRef}
                   value={input}
@@ -774,18 +774,18 @@ export default function AssistantChat({
                       : "سؤال خود را درباره محمد پردل بنویسید..."
                   }
                   aria-label="پیام شما"
-                  className="max-h-40 min-h-[36px] flex-1 resize-none bg-transparent px-1 py-1.5 text-[0.95rem] leading-6 text-[#eef4f7] placeholder:text-[#738996] focus:outline-none disabled:opacity-60"
+                  className="max-h-36 min-h-[34px] flex-1 resize-none bg-transparent px-1 py-1 text-[0.875rem] leading-[1.55] text-[#eef4f7] placeholder:text-[#738996] focus:outline-none disabled:opacity-60 sm:max-h-40 sm:min-h-[36px] sm:py-1.5 sm:text-[0.91rem] md:text-[0.95rem] md:leading-6"
                 />
 
                 <button
                   type="submit"
                   disabled={isLoading || isQuotaReached || !input.trim()}
                   aria-label="ارسال پیام"
-                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#e6eff3] text-[#0a1016] transition-all duration-200 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34dbe6]/70 disabled:cursor-not-allowed disabled:bg-white/[0.08] disabled:text-white/30"
+                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#e6eff3] text-[#0a1016] transition-all duration-200 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34dbe6]/70 disabled:cursor-not-allowed disabled:bg-white/[0.08] disabled:text-white/30 sm:h-10 sm:w-10"
                 >
                   <svg
                     viewBox="0 0 24 24"
-                    className="h-[18px] w-[18px]"
+                    className="h-4 w-4 sm:h-[18px] sm:w-[18px]"
                     fill="none"
                     stroke="currentColor"
                     strokeWidth="2.1"
@@ -800,11 +800,14 @@ export default function AssistantChat({
               </div>
             </div>
 
-            <div className="mt-2 flex items-center justify-between gap-3 px-2 text-[11px] text-[#6d828f]">
-              <span className="truncate">
+            <div className="mt-1.5 flex items-center justify-between gap-2 px-1.5 text-[10px] text-[#6d828f] sm:mt-2 sm:gap-3 sm:px-2 sm:text-[11px]">
+              <span className="truncate sm:hidden">
+                مبتنی بر اطلاعات تأییدشده
+              </span>
+              <span className="hidden truncate sm:inline">
                 پاسخ‌ها بر اساس اطلاعات تأییدشده و محتوای وب‌سایت تولید می‌شوند.
               </span>
-              <div className="flex shrink-0 items-center gap-3">
+              <div className="flex shrink-0 items-center gap-2 sm:gap-3">
                 {isUsageReady && (
                   <span
                     className={`tabular-nums ${
@@ -815,7 +818,12 @@ export default function AssistantChat({
                           : "text-[#90b0be]"
                     }`}
                   >
-                    {remainingMessages} از {dailyMessageLimit} پیام امروز باقی‌مانده
+                    <span className="sm:hidden">
+                      {remainingMessages} از {dailyMessageLimit} پیام باقی‌مانده
+                    </span>
+                    <span className="hidden sm:inline">
+                      {remainingMessages} از {dailyMessageLimit} پیام امروز باقی‌مانده
+                    </span>
                   </span>
                 )}
                 {remainingChars < 200 ? (

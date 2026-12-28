@@ -54,8 +54,8 @@ export default function CollaborationFormCard({
 
   if (initialSubmitted) {
     return (
-      <div className="mt-4 overflow-hidden rounded-2xl border border-[#34dbe6]/25 bg-[#0e1822]/90">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.06] bg-[#34dbe6]/[0.06] px-4 py-3">
+      <div className="mt-3 overflow-hidden rounded-2xl border border-[#34dbe6]/25 bg-[#0e1822]/90 sm:mt-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.06] bg-[#34dbe6]/[0.06] px-3.5 py-2.5 sm:px-4 sm:py-3">
           <div className="flex items-center gap-2">
             <span
               aria-hidden="true"
@@ -86,7 +86,7 @@ export default function CollaborationFormCard({
           </span>
         </div>
 
-        <dl className="grid grid-cols-1 gap-x-5 gap-y-3 p-4 text-[13px] sm:grid-cols-2">
+        <dl className="grid grid-cols-1 gap-x-5 gap-y-2.5 p-3.5 text-[12.5px] sm:grid-cols-2 sm:gap-y-3 sm:p-4 sm:text-[13px]">
           <div>
             <dt className="text-[11.5px] text-[#7f95a2]">نام و نام خانوادگی</dt>
             <dd className="mt-0.5 font-medium text-[#e6eff3]">{initialSubmitted.fullName}</dd>
@@ -214,16 +214,16 @@ export default function CollaborationFormCard({
     <form
       onSubmit={(event) => void handleSubmit(event)}
       noValidate
-      className="mt-4 overflow-hidden rounded-2xl border border-white/[0.11] bg-[#0e161f]/95 shadow-[0_18px_48px_-24px_rgba(0,0,0,0.85)]"
+      className="mt-3 overflow-hidden rounded-2xl border border-white/[0.11] bg-[#0e161f]/95 shadow-[0_18px_48px_-24px_rgba(0,0,0,0.85)] sm:mt-4"
     >
       {/* Card Header */}
-      <div className="flex items-center justify-between gap-3 border-b border-white/[0.07] bg-white/[0.025] px-4 py-3 sm:px-5">
-        <div className="flex items-center gap-2.5">
+      <div className="flex items-center justify-between gap-3 border-b border-white/[0.07] bg-white/[0.025] px-3.5 py-2.5 sm:px-5 sm:py-3">
+        <div className="flex items-center gap-2 sm:gap-2.5">
           <span
             aria-hidden="true"
             className="flex h-2 w-2 rounded-full bg-[#34dbe6] shadow-[0_0_10px_rgba(52,219,230,0.75)]"
           />
-          <h3 className="text-[13.5px] font-semibold text-[#eef4f7]">
+          <h3 className="text-[12.5px] font-semibold text-[#eef4f7] sm:text-[13.5px]">
             فرم طرح ایده یا نیاز پروژه
           </h3>
         </div>
@@ -232,7 +232,7 @@ export default function CollaborationFormCard({
             type="button"
             onClick={onCancel}
             disabled={isSubmitting}
-            className="rounded-md px-2 py-1 text-[11.5px] text-[#7f95a2] transition-colors hover:bg-white/[0.06] hover:text-[#dce7ec] disabled:opacity-40"
+            className="rounded-md px-2 py-1 text-[11px] text-[#7f95a2] transition-colors hover:bg-white/[0.06] hover:text-[#dce7ec] disabled:opacity-40 sm:text-[11.5px]"
           >
             انصراف
           </button>
@@ -240,12 +240,12 @@ export default function CollaborationFormCard({
       </div>
 
       {/* Form Body */}
-      <div className="space-y-4 p-4 sm:p-5">
+      <div className="space-y-3.5 p-3.5 sm:space-y-4 sm:p-5">
         {/* Full Name */}
         <div>
           <label
             htmlFor="collab-fullname"
-            className="mb-1.5 block text-[12.5px] font-medium text-[#cbd9e1]"
+            className="mb-1.5 block text-[12px] font-medium text-[#cbd9e1] sm:text-[12.5px]"
           >
             نام و نام خانوادگی <span className="text-[#34dbe6]">*</span>
           </label>
@@ -257,7 +257,7 @@ export default function CollaborationFormCard({
             disabled={isSubmitting}
             autoComplete="name"
             placeholder="مثلاً علی رضایی"
-            className={`w-full rounded-xl border bg-[#0a1016]/85 px-3.5 py-2.5 text-[13.5px] text-[#eef4f7] placeholder:text-[#637986] transition-colors focus:outline-none disabled:opacity-60 ${
+            className={`w-full rounded-xl border bg-[#0a1016]/85 px-3 py-2 text-[13px] text-[#eef4f7] placeholder:text-[#637986] transition-colors focus:outline-none disabled:opacity-60 sm:px-3.5 sm:py-2.5 sm:text-[13.5px] ${
               fieldErrors.fullName
                 ? "border-amber-400/55 focus:border-amber-400"
                 : "border-white/[0.1] focus:border-[#34dbe6]/55"
@@ -269,8 +269,8 @@ export default function CollaborationFormCard({
         </div>
 
         {/* Preferred Contact Channel + Contact Value */}
-        <div className="space-y-2.5">
-          <span className="block text-[12.5px] font-medium text-[#cbd9e1]">
+        <div className="space-y-2 sm:space-y-2.5">
+          <span className="block text-[12px] font-medium text-[#cbd9e1] sm:text-[12.5px]">
             روش ترجیحی و اطلاعات تماس <span className="text-[#34dbe6]">*</span>
           </span>
 
@@ -283,7 +283,7 @@ export default function CollaborationFormCard({
                   type="button"
                   disabled={isSubmitting}
                   onClick={() => handleContactPrefChange(option.id)}
-                  className={`rounded-full border px-3 py-1 text-[12px] font-medium transition-all duration-150 ${
+                  className={`rounded-full border px-2.5 py-1 text-[11.5px] font-medium transition-all duration-150 sm:px-3 sm:text-[12px] ${
                     active
                       ? "border-[#34dbe6]/55 bg-[#34dbe6]/14 text-[#e9f8fa]"
                       : "border-white/[0.09] bg-white/[0.02] text-[#9eb3be] hover:border-white/20 hover:text-[#e6eff3]"
@@ -304,7 +304,7 @@ export default function CollaborationFormCard({
             disabled={isSubmitting}
             placeholder={selectedContactOption.placeholder}
             aria-label={`اطلاعات تماس (${selectedContactOption.label})`}
-            className={`w-full rounded-xl border bg-[#0a1016]/85 px-3.5 py-2.5 text-right text-[13.5px] text-[#eef4f7] placeholder:text-[#637986] transition-colors focus:outline-none disabled:opacity-60 ${
+            className={`w-full rounded-xl border bg-[#0a1016]/85 px-3 py-2 text-right text-[13px] text-[#eef4f7] placeholder:text-[#637986] transition-colors focus:outline-none disabled:opacity-60 sm:px-3.5 sm:py-2.5 sm:text-[13.5px] ${
               fieldErrors.contactValue
                 ? "border-amber-400/55 focus:border-amber-400"
                 : "border-white/[0.1] focus:border-[#34dbe6]/55"
@@ -317,7 +317,7 @@ export default function CollaborationFormCard({
 
         {/* Collaboration Type */}
         <div>
-          <span className="mb-2 block text-[12.5px] font-medium text-[#cbd9e1]">
+          <span className="mb-2 block text-[12px] font-medium text-[#cbd9e1] sm:text-[12.5px]">
             موضوع درخواست <span className="text-[#34dbe6]">*</span>
           </span>
           <div className="flex flex-wrap gap-1.5" role="group" aria-label="موضوع درخواست">
@@ -329,7 +329,7 @@ export default function CollaborationFormCard({
                   type="button"
                   disabled={isSubmitting}
                   onClick={() => updateField("collaborationType", option.id)}
-                  className={`rounded-full border px-3 py-1.5 text-[12px] font-medium transition-all duration-150 ${
+                  className={`rounded-full border px-2.5 py-1 text-[11.5px] font-medium transition-all duration-150 sm:px-3 sm:py-1.5 sm:text-[12px] ${
                     active
                       ? "border-[#34dbe6]/55 bg-[#34dbe6]/14 text-[#e9f8fa]"
                       : "border-white/[0.09] bg-white/[0.02] text-[#9eb3be] hover:border-white/20 hover:text-[#e6eff3]"
@@ -417,7 +417,7 @@ export default function CollaborationFormCard({
         <div>
           <label
             htmlFor="collab-description"
-            className="mb-1.5 block text-[12.5px] font-medium text-[#cbd9e1]"
+            className="mb-1.5 block text-[12px] font-medium text-[#cbd9e1] sm:text-[12.5px]"
           >
             توضیح کوتاه درباره ایده یا نیاز شما <span className="text-[#34dbe6]">*</span>
           </label>
@@ -429,7 +429,7 @@ export default function CollaborationFormCard({
             onChange={(e) => updateField("description", e.target.value)}
             disabled={isSubmitting}
             placeholder="مثلاً ایده‌ای برای یک سرویس آنلاین دارم و می‌خواهم امکان‌سنجی و راهکار فنی آن را بررسی کنم، یا برای کسب‌وکارم به یک وب‌سایت / پنل اختصاصی نیاز دارم..."
-            className={`w-full resize-none rounded-xl border bg-[#0a1016]/85 px-3.5 py-2.5 text-[13.5px] leading-6 text-[#eef4f7] placeholder:text-[#637986] transition-colors focus:outline-none disabled:opacity-60 ${
+            className={`w-full resize-none rounded-xl border bg-[#0a1016]/85 px-3 py-2 text-[13px] leading-6 text-[#eef4f7] placeholder:text-[#637986] transition-colors focus:outline-none disabled:opacity-60 sm:px-3.5 sm:py-2.5 sm:text-[13.5px] ${
               fieldErrors.description
                 ? "border-amber-400/55 focus:border-amber-400"
                 : "border-white/[0.1] focus:border-[#34dbe6]/55"
@@ -450,14 +450,14 @@ export default function CollaborationFormCard({
         )}
 
         {/* Submit Button */}
-        <div className="flex items-center justify-between gap-3 pt-1">
-          <p className="text-[11.5px] text-[#78909d]">
+        <div className="flex flex-col-reverse items-stretch gap-2.5 pt-1 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+          <p className="text-center text-[11px] leading-5 text-[#78909d] sm:text-right sm:text-[11.5px]">
             اطلاعات شما فقط برای بررسی و هماهنگی همین درخواست استفاده می‌شود.
           </p>
           <button
             type="submit"
             disabled={isSubmitting}
-            className="inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-full bg-[#e6eff3] px-5 text-[13px] font-semibold text-[#0a1016] shadow-[0_0_20px_rgba(52,219,230,0.18)] transition-all duration-200 hover:bg-white hover:shadow-[0_0_26px_rgba(52,219,230,0.3)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34dbe6]/70 disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex h-9.5 w-full shrink-0 items-center justify-center gap-2 rounded-full bg-[#e6eff3] px-5 text-[12.5px] font-semibold text-[#0a1016] shadow-[0_0_20px_rgba(52,219,230,0.18)] transition-all duration-200 hover:bg-white hover:shadow-[0_0_26px_rgba(52,219,230,0.3)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34dbe6]/70 disabled:cursor-not-allowed disabled:opacity-60 sm:h-10 sm:w-auto sm:text-[13px]"
           >
             {isSubmitting ? (
               <>

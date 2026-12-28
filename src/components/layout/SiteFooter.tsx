@@ -75,16 +75,16 @@ export default function SiteFooter() {
       dir="rtl"
       className="relative border-t border-white/[0.06] bg-[#0a1016] text-[#eef4f7]"
     >
-      <div className="mx-auto max-w-6xl px-5 pb-8 pt-12 md:px-10 md:pb-10 md:pt-14">
-        <div className="grid grid-cols-1 items-center gap-9 text-center md:grid-cols-[1.15fr_auto_1.15fr] md:items-start md:gap-8 md:text-right">
+      <div className="mx-auto max-w-6xl px-5 pb-7 pt-10 md:px-10 md:pb-10 md:pt-14">
+        <div className="grid grid-cols-1 items-center gap-7 text-center md:grid-cols-[1.15fr_auto_1.15fr] md:items-start md:gap-8 md:text-right">
           {/* Brand & Identity */}
           <div className="flex flex-col items-center md:items-start">
             <Link
               href="/"
-              className="group inline-flex items-center gap-2.5 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34dbe6]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a1016]"
+              className="group inline-flex items-center gap-2 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34dbe6]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a1016] md:gap-2.5"
               aria-label="محمد پردل — صفحه اصلی"
             >
-              <span className="relative h-8 w-8 shrink-0 overflow-hidden rounded-full border border-white/15 bg-[#0e161f] md:h-9 md:w-9">
+              <span className="relative h-7 w-7 shrink-0 overflow-hidden rounded-full border border-white/15 bg-[#0e161f] md:h-9 md:w-9">
                 <Image
                   src="/images/logo.png"
                   alt="محمد پردل"
@@ -93,23 +93,23 @@ export default function SiteFooter() {
                   className="h-full w-full object-contain"
                 />
               </span>
-              <span className="text-[14.5px] font-semibold tracking-[-0.01em] text-[#eef4f7] transition-colors duration-200 group-hover:text-white md:text-[15px]">
+              <span className="text-[13.5px] font-semibold tracking-[-0.01em] text-[#eef4f7] transition-colors duration-200 group-hover:text-white md:text-[15px]">
                 محمد پردل
               </span>
             </Link>
-            <p className="mt-3 max-w-[30ch] text-xs leading-6 text-[#8ea3af]">
+            <p className="mt-2.5 max-w-[30ch] text-[11.5px] leading-6 text-[#8ea3af] md:mt-3 md:text-xs">
               مهندس نرم‌افزار و طراح محصولات دیجیتال
             </p>
           </div>
 
           {/* Primary Navigation */}
           <nav aria-label="ناوبری فوتر" className="md:pt-1.5">
-            <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2.5 md:gap-x-6">
+            <ul className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 md:gap-x-6 md:gap-y-2.5">
               {NAV_LINKS.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="rounded-sm text-[13px] font-medium text-[#8ea3af] transition-colors duration-200 hover:text-[#eef4f7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34dbe6]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a1016]"
+                    className="rounded-sm text-[12px] font-medium text-[#8ea3af] transition-colors duration-200 hover:text-[#eef4f7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34dbe6]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a1016] md:text-[13px]"
                   >
                     {link.label}
                   </Link>
@@ -152,7 +152,7 @@ export default function SiteFooter() {
         </div>
 
         {/* Bottom Copyright Bar */}
-        <div className="mt-10 flex flex-col items-center justify-between gap-2.5 border-t border-white/[0.06] pt-6 text-[11.5px] text-[#8ea3af] sm:flex-row">
+        <div className="mt-8 flex flex-col items-center justify-between gap-2 border-t border-white/[0.06] pt-5 text-[11px] text-[#8ea3af] sm:flex-row md:mt-10 md:gap-2.5 md:pt-6 md:text-[11.5px]">
           <span>© ۱۴۰۵ محمد پردل</span>
           <span className="text-white/50">طراحی و توسعه توسط محمد پردل</span>
         </div>

@@ -349,12 +349,12 @@ export default function ScrollExperience() {
   );
 
   const layerClass =
-    "pointer-events-none absolute inset-0 flex items-end px-5 pb-[calc(4.75rem+env(safe-area-inset-bottom))] md:items-center md:px-10 md:pb-0";
+    "pointer-events-none absolute inset-0 flex items-end px-5 pb-[calc(4.4rem+env(safe-area-inset-bottom))] md:items-center md:px-10 md:pb-0";
   const contentClass = "pointer-events-auto relative w-full will-change-transform md:w-[44%] md:max-w-[480px]";
   const titleClass =
-    "mt-4 text-[clamp(1.85rem,7.4vw,2.35rem)] font-bold leading-[1.24] tracking-[-0.02em] text-[#eef4f7] md:text-[clamp(2.5rem,4.4vw,3.5rem)] md:leading-[1.18]";
+    "mt-2.5 text-[clamp(1.5rem,6vw,1.95rem)] font-bold leading-[1.28] tracking-[-0.02em] text-[#eef4f7] md:mt-4 md:text-[clamp(2.5rem,4.4vw,3.5rem)] md:leading-[1.18]";
   const paragraphClass =
-    "mt-3.5 max-w-[42ch] max-md:line-clamp-3 text-[0.9375rem] leading-[1.85] text-[#94a8b3] md:mt-5 md:text-[1rem] md:leading-[1.9]";
+    "mt-2.5 max-w-[42ch] max-md:line-clamp-3 text-[0.8125rem] leading-[1.85] text-[#94a8b3] sm:text-[0.875rem] md:mt-5 md:text-[1rem] md:leading-[1.9]";
 
   return (
     <section
@@ -362,7 +362,7 @@ export default function ScrollExperience() {
       id="home"
       aria-label="معرفی محمد پردل"
       dir="rtl"
-      className="relative h-[100svh] min-h-[640px] w-full overflow-hidden bg-[#0a1016] text-white"
+      className="relative h-[100svh] min-h-[580px] w-full overflow-hidden bg-[#0a1016] text-white"
     >
       {/* Layer 0: PersonalIntroduction portrait backdrop (shown cleanly at scroll 0, blends into 3D scene on scroll). */}
       <div className="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
@@ -381,7 +381,7 @@ export default function ScrollExperience() {
         />
         <div
           ref={haloRingRef}
-          className="absolute left-[26%] top-[42%] h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#34dbe6]/35 bg-[radial-gradient(circle,rgba(52,219,230,0.12)_0%,transparent_58%)] shadow-[0_0_60px_rgba(52,219,230,0.18),inset_0_0_40px_rgba(143,216,255,0.12)] opacity-0 will-change-transform md:left-[30%] md:top-[44%] md:h-[24rem] md:w-[24rem]"
+          className="absolute left-1/2 top-[34%] h-52 w-52 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#34dbe6]/35 bg-[radial-gradient(circle,rgba(52,219,230,0.12)_0%,transparent_58%)] shadow-[0_0_60px_rgba(52,219,230,0.18),inset_0_0_40px_rgba(143,216,255,0.12)] opacity-0 will-change-transform md:left-[30%] md:top-[44%] md:h-[24rem] md:w-[24rem]"
         />
         <div
           ref={gridRef}
@@ -420,7 +420,7 @@ export default function ScrollExperience() {
       <div className="pointer-events-none relative z-10 mx-auto h-full max-w-6xl">
         <div ref={engineeringRef} className={layerClass} style={{ opacity: 0, visibility: "hidden" }}>
           <div className={contentClass}>
-            <span className="inline-flex items-center gap-2 text-xs font-medium text-[#8fcad6]">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#8fcad6] md:gap-2 md:text-xs">
               <span className="h-1 w-1 rounded-full bg-[#34dbe6]" aria-hidden="true" />
               ۰۲ · مهندسی
             </span>
@@ -434,18 +434,18 @@ export default function ScrollExperience() {
             <div
               dir="ltr"
               aria-label="تکنولوژی‌های اصلی"
-              className="mt-5 grid grid-cols-3 gap-2 sm:max-w-[372px] md:mt-6 md:gap-2.5"
+              className="mt-4 grid grid-cols-3 gap-1.5 sm:max-w-[372px] sm:gap-2 md:mt-6 md:gap-2.5"
             >
               {TECH_STACK.map((tech) => (
                 <div
                   key={tech.id}
                   data-tech-item
-                  className="group relative flex items-center gap-2 rounded-lg border border-white/[0.08] bg-white/[0.03] px-2.5 py-2 backdrop-blur-sm transition-colors duration-200 hover:border-white/20 hover:bg-white/[0.06] will-change-transform"
+                  className="group relative flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-white/[0.03] px-2 py-1.5 backdrop-blur-sm transition-colors duration-200 hover:border-white/20 hover:bg-white/[0.06] sm:gap-2 sm:px-2.5 sm:py-2 will-change-transform"
                 >
-                  <span className="grid h-6 w-6 shrink-0 place-items-center rounded-md bg-[#0a1016]/75 ring-1 ring-white/[0.08]">
+                  <span className="grid h-5 w-5 shrink-0 place-items-center rounded-md bg-[#0a1016]/75 ring-1 ring-white/[0.08] sm:h-6 sm:w-6">
                     {tech.icon}
                   </span>
-                  <span className="truncate font-mono text-[10px] font-medium text-[#dce8ee] md:text-[11px]">
+                  <span className="truncate font-mono text-[9.5px] font-medium text-[#dce8ee] sm:text-[10px] md:text-[11px]">
                     {tech.label}
                   </span>
                 </div>
@@ -456,7 +456,7 @@ export default function ScrollExperience() {
 
         <div ref={productRef} className={layerClass} style={{ opacity: 0, visibility: "hidden" }}>
           <div className={contentClass}>
-            <span className="inline-flex items-center gap-2 text-xs font-medium text-[#8fcad6]">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#8fcad6] md:gap-2 md:text-xs">
               <span className="h-1 w-1 rounded-full bg-[#34dbe6]" aria-hidden="true" />
               ۰۳ · محصول
             </span>
@@ -467,10 +467,10 @@ export default function ScrollExperience() {
             <p className={paragraphClass}>
               نتیجه، یک محصول یکپارچه، سریع و آماده انتشار است؛ تجربه‌ای دیجیتال که مسئله‌ای واقعی را حل می‌کند و ارزش می‌آفریند.
             </p>
-            <div className="mt-6 flex flex-row gap-3 md:mt-7">
+            <div className="mt-5 flex flex-row gap-2.5 md:mt-7 md:gap-3">
               <a
                 href="#work"
-                className="group inline-flex h-11 max-md:flex-1 items-center justify-center gap-2 rounded-full bg-[#e6eff3] px-6 text-[13.5px] font-semibold text-[#0a1016] transition-colors duration-200 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34dbe6]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a1016]"
+                className="group inline-flex h-10 max-md:flex-1 items-center justify-center gap-1.5 rounded-full bg-[#e6eff3] px-4 text-[12.5px] font-semibold text-[#0a1016] transition-colors duration-200 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34dbe6]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a1016] md:h-11 md:gap-2 md:px-6 md:text-[13.5px]"
               >
                 <span>مشاهده پروژه‌ها</span>
                 <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-y-0.5" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -479,8 +479,8 @@ export default function ScrollExperience() {
                 </svg>
               </a>
               <a
-                href="#contact"
-                className="inline-flex h-11 max-md:flex-1 items-center justify-center rounded-full border border-white/15 bg-white/[0.03] px-6 text-[13.5px] font-medium text-[#eef4f7] backdrop-blur-sm transition-colors duration-200 hover:border-white/35 hover:bg-white/[0.07] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34dbe6]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a1016]"
+                href="/contact"
+                className="inline-flex h-10 max-md:flex-1 items-center justify-center rounded-full border border-white/15 bg-white/[0.03] px-4 text-[12.5px] font-medium text-[#eef4f7] backdrop-blur-sm transition-colors duration-200 hover:border-white/35 hover:bg-white/[0.07] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34dbe6]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a1016] md:h-11 md:px-6 md:text-[13.5px]"
               >
                 تماس با من
               </a>
@@ -492,9 +492,9 @@ export default function ScrollExperience() {
       {/* Layer 4: Stage Progress Bar */}
       <div
         ref={stageBarRef}
-        className="pointer-events-none absolute inset-x-0 top-0 z-20 px-5 pt-[calc(4.6rem+env(safe-area-inset-top))] opacity-35 will-change-[opacity,transform] md:px-10 md:pt-[5.5rem]"
+        className="pointer-events-none absolute inset-x-0 top-0 z-20 px-5 pt-[calc(4.35rem+env(safe-area-inset-top))] opacity-35 will-change-[opacity,transform] md:px-10 md:pt-[5.5rem]"
       >
-        <div className="mx-auto grid max-w-6xl grid-cols-3 gap-3 md:gap-5">
+        <div className="mx-auto grid max-w-6xl grid-cols-3 gap-2.5 md:gap-5">
           {stages.map((stage) => (
             <div key={stage.id}>
               <div className="h-[1.5px] overflow-hidden rounded-full bg-white/10">
@@ -505,7 +505,7 @@ export default function ScrollExperience() {
               </div>
               <div
                 data-stage-label
-                className="mt-2 flex items-center gap-1.5 text-[11px] font-medium text-white/60 md:mt-2.5 md:text-xs"
+                className="mt-1.5 flex items-center gap-1 text-[10px] font-medium text-white/60 md:mt-2.5 md:gap-1.5 md:text-xs"
               >
                 <span className="text-[#78c8d4]">{stage.id}</span>
                 <span>{stage.label}</span>
@@ -524,7 +524,7 @@ export default function ScrollExperience() {
         >
           <span className="animate-scroll-cue block h-full w-full bg-[#34dbe6]/85" />
         </div>
-        <span ref={progressRef} className="text-[11px] text-white/45 font-bold">
+        <span ref={progressRef} className="text-[10px] font-medium text-white/45 md:text-[11px]">
           برای ادامه اسکرول کنید · ۰٪
         </span>
       </div>

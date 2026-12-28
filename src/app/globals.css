@@ -155,7 +155,13 @@
 /* Scoped Swiper Coverflow polish for ProjectsShowcase (editorial layered deck) */
 .projects-showcase-swiper {
   overflow: visible;
-  padding-block: 1.75rem 2rem;
+  padding-block: 1.25rem 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .projects-showcase-swiper {
+    padding-block: 1.75rem 2rem;
+  }
 }
 
 .projects-showcase-swiper .swiper-wrapper {
@@ -163,7 +169,7 @@
 }
 
 .projects-showcase-swiper .swiper-slide {
-  width: min(76vw, 290px);
+  width: min(74vw, 272px);
   height: auto;
   transition-property: transform, opacity, filter;
   transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1) !important;
