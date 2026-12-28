@@ -175,10 +175,10 @@ export default function PersonalIntroduction({
               >
                 <a
                   href="/assistant?intent=collaborate"
-                  className="group inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#e6eff3] px-6 text-[13.5px] font-semibold text-[#0a1016] transition-colors duration-200 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34dbe6]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a1016] min-[375px]:flex-1"
+                  className="group inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#e6eff3] px-5 text-[13.5px] font-semibold text-[#0a1016] transition-colors duration-200 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34dbe6]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a1016] min-[375px]:flex-auto sm:px-6"
                 >
                   <span>درخواست مشاوره</span>
-                  <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 group-hover:-translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M12.5 8h-9" />
                     <path d="M7.5 4L3.5 8l4 4" />
                   </svg>
@@ -186,7 +186,7 @@ export default function PersonalIntroduction({
 
                 <a
                   href="/resume"
-                  className="inline-flex h-11 items-center justify-center rounded-full border border-white/15 bg-[#0a1016]/60 px-6 text-[13.5px] font-medium text-[#eef4f7] backdrop-blur-sm transition-colors duration-200 hover:border-white/35 hover:bg-white/[0.07] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34dbe6]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a1016] min-[375px]:flex-1"
+                  className="inline-flex h-11 items-center justify-center whitespace-nowrap rounded-full border border-white/15 bg-[#0a1016]/60 px-5 text-[13.5px] font-medium text-[#eef4f7] backdrop-blur-sm transition-colors duration-200 hover:border-white/35 hover:bg-white/[0.07] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34dbe6]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a1016] min-[375px]:flex-auto sm:px-6"
                 >
                   درباره من
                 </a>
